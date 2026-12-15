@@ -21,7 +21,6 @@ const resignationRoutes = require("./routes/resignationRoutes");
 const exitManagementRoutes = require("./routes/exitManagementRoutes");
 const employeeRoutes = require("./routes/employeeRoutes");
 
-
 var indexRouter = require("./routes/index");
 var usersRouter = require("./routes/users");
 
@@ -31,8 +30,20 @@ var app = express();
 connectDB();
 
 // CORS Configuration
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://employee360-661e.vercel.app"
+];
+
 app.use(cors({
-  origin: "http://localhost:5173"
+  origin: function (origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error("Not allowed by CORS"));
+    }
+  },
+  credentials: true
 }));
 
 // View Engine Setup

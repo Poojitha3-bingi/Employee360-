@@ -32,7 +32,8 @@ connectDB();
 // CORS Configuration
 const allowedOrigins = [
   "http://localhost:5173",
-  "https://employee360-661e.vercel.app"
+  "https://employee360-661e.vercel.app",
+  "https://employee360-4mje.vercel.app"
 ];
 
 app.use(cors({

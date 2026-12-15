@@ -2,7 +2,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "http://localhost:3000/api"
+  baseURL: "https://employee360-backend-dwfk.onrender.com/api"
 });
 
 // Automatically attach JWT token to requests

@@ -1,0 +1,39 @@
+
+.hr-layout {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #f4f7fa;
+}
+
+/* Main section beside sidebar */
+.hr-main {
+  margin-left: 250px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Content below fixed navbar */
+.hr-content {
+  margin-top: 85px;
+  height: calc(100vh - 85px);
+  padding: 25px 30px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-width: 0;
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+  .hr-main {
+    margin-left: 220px;
+  }
+
+  .hr-content {
+    padding: 18px 15px;
+  }
+}

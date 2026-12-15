@@ -1,5 +1,7 @@
 
-/* HR SIDEBAR */
+/* =================================
+   HR SIDEBAR - TEAL THEME
+================================= */
 
 .sidebar {
   position: fixed;
@@ -11,8 +13,9 @@
   height: 100vh;
   box-sizing: border-box;
 
-  background-color: #17344A;
-  color: white;
+  background: linear-gradient(180deg, #064E4F 0%, #083F43 100%);
+  color: #ffffff;
+
   padding: 25px 15px;
 
   display: flex;
@@ -29,7 +32,7 @@
 
 .sidebar-logo {
   padding: 0 12px 30px;
-  border-bottom: 1px solid #365166;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .sidebar-logo h2 {
@@ -37,10 +40,11 @@
   font-size: 25px;
   font-weight: 700;
   letter-spacing: 0.3px;
+  color: #ffffff;
 }
 
 .sidebar-logo p {
-  color: #b9cbd5;
+  color: #B2D5D1;
   font-size: 12px;
   margin-top: 7px;
 }
@@ -52,7 +56,7 @@
 }
 
 .menu-heading {
-  color: #9eb4c2;
+  color: #9CC5C0;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 1px;
@@ -70,14 +74,14 @@
   padding: 13px 12px;
   margin-bottom: 7px;
 
-  color: #dce6eb;
+  color: #D5E8E5;
   text-decoration: none;
 
-  border-radius: 7px;
+  border-radius: 8px;
   font-size: 14px;
   font-weight: 500;
 
-  transition: all 0.2s ease;
+  transition: all 0.25s ease;
 }
 
 /* LUCIDE ICONS */
@@ -87,28 +91,33 @@
   width: 19px;
   height: 19px;
   transition: transform 0.2s ease;
+  color: #B2D5D1;
 }
 
 /* HOVER EFFECT */
 
 .sidebar-link:hover {
-  background-color: #294b63;
-  color: white;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
 }
 
 .sidebar-link:hover .sidebar-icon {
-  transform: translateX(2px);
+  transform: translateX(3px);
+  color: #ffffff;
 }
 
 /* ACTIVE LINK */
 
 .sidebar-link.active {
-  background-color: #087E8B;
-  color: white;
+  background: linear-gradient(90deg, #0D9488, #14B8A6);
+  color: #ffffff;
   font-weight: 600;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .sidebar-link.active .sidebar-icon {
+  color: #ffffff;
   stroke-width: 2.2;
 }
 
@@ -116,7 +125,7 @@
 
 .sidebar-bottom {
   margin-top: auto;
-  border-top: 1px solid #365166;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
   padding-top: 15px;
 }
 
@@ -127,11 +136,11 @@
 }
 
 .sidebar::-webkit-scrollbar-track {
-  background: #17344A;
+  background: #083F43;
 }
 
 .sidebar::-webkit-scrollbar-thumb {
-  background: #365166;
+  background: #267C78;
   border-radius: 10px;
 }
 

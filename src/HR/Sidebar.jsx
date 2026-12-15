@@ -1,56 +1,90 @@
 
 import { Link, useLocation } from "react-router-dom";
+import {
+  LayoutDashboard,
+  Users,
+  FileText,
+  ClipboardList,
+  UserPlus,
+  DoorOpen,
+} from "lucide-react";
+
 import "./Sidebar.css";
 
 function Sidebar() {
   const location = useLocation();
 
   const menuItems = [
-    { name: "Dashboard", path: "/hr-dashboard", icon: "🏠" },
-    { name: "Employees", path: "/employees", icon: "👥" },
-    { name: "Documents", path: "/documents", icon: "📄" },
-    { name: "Tasks", path: "/tasks", icon: "📋" },
-    { name: "Onboarding", path: "/onboarding", icon: "🚀" },
-    { name: "Exit Management", path: "/hr-exit-management", icon: "🚪" }
+    {
+      name: "Dashboard",
+      path: "/hr-dashboard",
+      icon: LayoutDashboard,
+    },
+    {
+      name: "Employees",
+      path: "/employees",
+      icon: Users,
+    },
+    {
+      name: "Documents",
+      path: "/documents",
+      icon: FileText,
+    },
+    {
+      name: "Tasks",
+      path: "/tasks",
+      icon: ClipboardList,
+    },
+    {
+      name: "Onboarding",
+      path: "/onboarding",
+      icon: UserPlus,
+    },
+    {
+      name: "Exit Management",
+      path: "/hr-exit-management",
+      icon: DoorOpen,
+    },
   ];
 
   return (
-    <div className="sidebar">
-
+    <aside className="sidebar">
       <div className="sidebar-logo">
         <h2>Employee360</h2>
         <p>Employee Management</p>
       </div>
 
-      <div className="sidebar-menu">
-
+      <nav className="sidebar-menu">
         <p className="menu-heading">MAIN MENU</p>
 
-        {menuItems.map((item) => (
-          <Link
-            key={item.name}
-            to={item.path}
-            className={
-              location.pathname === item.path
-                ? "sidebar-link active"
-                : "sidebar-link"
-            }
-          >
-            <span>{item.icon}</span>
-            {item.name}
-          </Link>
-        ))}
+        {menuItems.map((item) => {
+          const Icon = item.icon;
+          const isActive = location.pathname === item.path;
 
-      </div>
+          return (
+            <Link
+              key={item.path}
+              to={item.path}
+              className={`sidebar-link ${isActive ? "active" : ""}`}
+            >
+              <Icon
+                size={19}
+                strokeWidth={1.8}
+                className="sidebar-icon"
+              />
+              <span>{item.name}</span>
+            </Link>
+          );
+        })}
+      </nav>
 
       <div className="sidebar-bottom">
         <Link to="/" className="sidebar-link">
-          <span>🚪</span>
-          Logout
+          <DoorOpen size={19} strokeWidth={1.8} className="sidebar-icon" />
+          <span>Logout</span>
         </Link>
       </div>
-
-    </div>
+    </aside>
   );
 }
 

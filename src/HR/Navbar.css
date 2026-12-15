@@ -1,13 +1,24 @@
 
 .top-navbar {
-  min-height: 85px;
+  position: fixed;
+  top: 0;
+  left: 250px;
+  right: 0;
+
+  height: 85px;
+  box-sizing: border-box;
+
   background-color: white;
   padding: 18px 30px;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
+
   border-bottom: 1px solid #e5e9ed;
   gap: 20px;
+
+  z-index: 999;
 }
 
 .navbar-heading h3 {
@@ -66,18 +77,17 @@
   margin: 5px 0 0;
 }
 
-@media (max-width: 650px) {
+@media (max-width: 850px) {
   .top-navbar {
-    align-items: flex-start;
-    flex-direction: column;
+    padding: 12px 15px;
+    gap: 10px;
   }
 
   .navbar-right {
-    width: 100%;
-    flex-wrap: wrap;
+    gap: 10px;
   }
 
   .navbar-right input {
-    width: 100%;
+    width: 150px;
   }
 }

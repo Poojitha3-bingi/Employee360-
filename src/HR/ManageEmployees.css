@@ -1,0 +1,211 @@
+
+.manage-employees-content {
+  padding: 30px;
+}
+
+.manage-employees-content > h2 {
+  color: #17344A;
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.manage-description {
+  color: #7b8b96;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+/* Summary Cards */
+
+.employee-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.employee-summary-card {
+  background: white;
+  padding: 22px;
+  border: 1px solid #e6ebef;
+  border-radius: 9px;
+}
+
+.employee-summary-card h4 {
+  color: #71818c;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+.employee-summary-card h2 {
+  color: #17344A;
+  font-size: 28px;
+  margin: 0;
+}
+
+/* Employee List */
+
+.employee-list-section {
+  background: white;
+  padding: 23px;
+  border: 1px solid #e6ebef;
+  border-radius: 9px;
+}
+
+.employee-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.employee-list-heading h3 {
+  color: #17344A;
+  margin: 0;
+}
+
+.employee-filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.employee-filters input,
+.employee-filters select,
+.employee-table select {
+  padding: 10px 12px;
+  border: 1px solid #dce3e8;
+  border-radius: 5px;
+  outline: none;
+  color: #34495e;
+  background: white;
+  font-size: 13px;
+}
+
+.employee-filters input {
+  min-width: 230px;
+}
+
+.employee-filters input:focus,
+.employee-filters select:focus,
+.employee-table select:focus {
+  border-color: #087E8B;
+}
+
+/* Table */
+
+.employee-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.employee-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+}
+
+.employee-table th,
+.employee-table td {
+  padding: 15px 12px;
+  text-align: left;
+  border-bottom: 1px solid #edf0f2;
+  font-size: 13px;
+}
+
+.employee-table th {
+  color: #71818c;
+  background: #f8fafb;
+  font-weight: 600;
+}
+
+.employee-table td {
+  color: #34495e;
+}
+
+.employee-table td p {
+  color: #8997a0;
+  font-size: 12px;
+  margin: 5px 0 0;
+}
+
+.employee-table select {
+  max-width: 150px;
+  cursor: pointer;
+}
+
+/* Employee Status */
+
+.employee-active,
+.employee-exited {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.employee-active {
+  background: #e5f6ed;
+  color: #18834d;
+}
+
+.employee-exited {
+  background: #fde8e8;
+  color: #c53030;
+}
+
+/* Error and Empty State */
+
+.employee-error {
+  color: #c53030;
+  background: #fde8e8;
+  padding: 12px 15px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.employee-empty {
+  text-align: center !important;
+  padding: 25px !important;
+  color: #8997a0 !important;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .employee-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .employee-list-heading {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .manage-employees-content {
+    padding: 18px;
+  }
+
+  .employee-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .employee-list-section {
+    padding: 15px;
+  }
+
+  .employee-filters {
+    width: 100%;
+  }
+
+  .employee-filters input,
+  .employee-filters select {
+    width: 100%;
+  }
+}

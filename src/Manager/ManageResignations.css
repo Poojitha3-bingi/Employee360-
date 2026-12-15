@@ -1,0 +1,274 @@
+
+.manager-resignations-page {
+  padding: 30px;
+  background: #f5f8fa;
+  min-height: 100vh;
+}
+
+.manager-resignations-heading h2 {
+  color: #17344a;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.manager-resignations-heading p {
+  color: #718096;
+  margin-bottom: 25px;
+}
+
+.resignation-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.resignation-card {
+  background: white;
+  padding: 22px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border-left: 4px solid #087e8b;
+}
+
+.resignation-card h3 {
+  color: #17344a;
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.resignation-card p {
+  color: #718096;
+  font-size: 14px;
+}
+
+.resignation-card.pending {
+  border-left-color: #e4b35d;
+}
+
+.resignation-card.acknowledged {
+  border-left-color: #087e8b;
+}
+
+.resignation-card.forwarded {
+  border-left-color: #16a36a;
+}
+
+.resignation-table-container {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.resignation-table-container h3 {
+  color: #17344a;
+  margin-bottom: 20px;
+}
+
+.resignation-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.resignation-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+}
+
+.resignation-table th,
+.resignation-table td {
+  padding: 15px 12px;
+  text-align: left;
+  border-bottom: 1px solid #edf2f3;
+  font-size: 13px;
+}
+
+.resignation-table th {
+  background: #f5f8fa;
+  color: #526673;
+  font-weight: 600;
+}
+
+.resignation-table td {
+  color: #526673;
+}
+
+.resignation-table td strong {
+  display: block;
+  color: #17344a;
+}
+
+.resignation-table td small {
+  display: block;
+  margin-top: 5px;
+  color: #87949c;
+}
+
+.resignation-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.resignation-status.pending-review {
+  background: #fff4dc;
+  color: #a46b08;
+}
+
+.resignation-status.acknowledged {
+  background: #e0f5f3;
+  color: #087e8b;
+}
+
+.resignation-status.forwarded-to-hr {
+  background: #e0f5e9;
+  color: #16834d;
+}
+
+.resignation-view-btn {
+  background: #087e8b;
+  color: white;
+  border: none;
+  padding: 9px 13px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.resignation-view-btn:hover {
+  background: #066773;
+}
+
+/* Modal */
+
+.resignation-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.resignation-modal {
+  background: white;
+  width: 100%;
+  max-width: 550px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+.resignation-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.resignation-modal-header h3 {
+  color: #17344a;
+}
+
+.resignation-close-btn {
+  border: none;
+  background: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #526673;
+}
+
+.resignation-details p {
+  margin-bottom: 13px;
+  color: #526673;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.resignation-details strong {
+  color: #17344a;
+}
+
+.resignation-manager-comments {
+  margin-top: 22px;
+}
+
+.resignation-manager-comments label {
+  display: block;
+  margin-bottom: 8px;
+  color: #17344a;
+  font-weight: 600;
+}
+
+.resignation-manager-comments textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 12px;
+  border: 1px solid #d6e0e5;
+  border-radius: 6px;
+  resize: vertical;
+  font-family: inherit;
+  margin-bottom: 15px;
+}
+
+.resignation-acknowledge-btn,
+.resignation-forward-btn {
+  background: #087e8b;
+  color: white;
+  padding: 11px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.resignation-acknowledge-btn:hover,
+.resignation-forward-btn:hover {
+  background: #066773;
+}
+
+.resignation-forward-section {
+  margin-top: 20px;
+}
+
+.resignation-forward-section p {
+  color: #526673;
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+.resignation-forwarded-message {
+  background: #e0f5e9;
+  color: #16834d;
+  padding: 12px;
+  border-radius: 6px;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .resignation-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .manager-resignations-page {
+    padding: 18px;
+  }
+
+  .resignation-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .resignation-modal {
+    padding: 18px;
+  }
+}

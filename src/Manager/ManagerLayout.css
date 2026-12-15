@@ -1,0 +1,66 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.manager-layout {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Main area beside sidebar */
+.manager-main {
+  margin-left: 264px;
+  width: calc(100% - 264px);
+  height: 100vh;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Fixed navbar */
+.manager-main .manager-navbar {
+  position: fixed;
+  top: 0;
+  left: 264px;
+  right: 0;
+  width: auto;
+  height: 85px;
+  z-index: 999;
+}
+
+/* Scrollable page content */
+.manager-main > :last-child {
+  position: absolute;
+  top: 85px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 30px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .manager-main {
+    margin-left: 210px;
+    width: calc(100% - 210px);
+  }
+
+  .manager-main .manager-navbar {
+    left: 210px;
+  }
+
+  .manager-main > :last-child {
+    padding: 18px;
+  }
+}

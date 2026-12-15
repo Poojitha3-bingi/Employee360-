@@ -1,0 +1,173 @@
+
+/* Main page layout */
+
+.employee-layout {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  align-items: stretch;
+  background: #f1f0ff;
+}
+
+.employee-layout .employee-sidebar {
+  flex: 0 0 264px;
+  width: 264px;
+  min-height: 100vh;
+}
+
+.employee-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navbar */
+
+.employee-main .employee-top-navbar {
+  width: 100%;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+/* Documents content */
+
+.documents-content {
+  padding: 30px;
+  flex: 1;
+  background: #f1f0ff;
+}
+
+.documents-heading {
+  margin-bottom: 25px;
+}
+
+.documents-heading h2 {
+  color: #17344A;
+  margin-bottom: 8px;
+}
+
+.documents-heading p {
+  color: #718096;
+}
+
+/* Upload card */
+
+.upload-document-card,
+.documents-table-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.upload-document-card h3,
+.documents-table-card h3 {
+  color: #17344A;
+  margin-bottom: 20px;
+}
+
+.upload-document-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 550px;
+}
+
+.upload-document-card label {
+  font-weight: 600;
+  color: #334155;
+}
+
+.upload-document-card select,
+.upload-document-card input {
+  padding: 12px;
+  border: 1px solid #d5dde5;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.upload-document-card button {
+  width: fit-content;
+  padding: 12px 22px;
+  background: #087E8B;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.upload-document-card button:hover {
+  background: #066875;
+}
+
+.selected-file {
+  color: #087E8B;
+  font-size: 14px;
+}
+
+/* Documents table */
+
+.documents-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.documents-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.documents-table th,
+.documents-table td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #edf0f2;
+}
+
+.documents-table th {
+  color: #526673;
+  background: #f7f9fa;
+}
+
+.document-status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.document-status.approved {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.document-status.pending {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.document-status.not-uploaded {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+  .employee-layout .employee-sidebar {
+    flex: 0 0 200px;
+    width: 200px;
+  }
+
+  .documents-content {
+    padding: 18px;
+  }
+
+  .upload-document-card,
+  .documents-table-card {
+    padding: 18px;
+  }
+}

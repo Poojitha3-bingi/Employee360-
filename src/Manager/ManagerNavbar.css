@@ -1,0 +1,77 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.manager-navbar {
+  position: fixed;
+  top: 0;
+  left: 264px;
+  right: 0;
+  width: auto;
+  height: 85px;
+  min-height: 85px;
+  padding: 18px 28px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 1px solid #e5eaf0;
+  z-index: 999;
+}
+
+.manager-navbar h3 {
+  color: #17344a;
+  font-size: 19px;
+  margin: 0 0 5px;
+}
+
+.manager-navbar p {
+  color: #64748b;
+  font-size: 13px;
+  margin: 0;
+}
+
+.manager-navbar-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.manager-profile-circle {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 50%;
+  background: #087e8b;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.manager-navbar-profile h4 {
+  color: #17344a;
+  font-size: 14px;
+  margin: 0 0 4px;
+}
+
+.manager-navbar-profile p {
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+  .manager-navbar {
+    left: 210px;
+    padding: 15px;
+  }
+}
+
+@media (max-width: 550px) {
+  .manager-navbar {
+    gap: 8px;
+  }
+}

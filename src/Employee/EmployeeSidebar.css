@@ -1,0 +1,79 @@
+
+.employee-sidebar {
+  width: 250px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: #17344A;
+  color: white;
+  padding: 25px 15px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 1000;
+}
+
+.employee-sidebar-logo {
+  padding: 0 12px 30px;
+  border-bottom: 1px solid #365166;
+}
+
+.employee-sidebar-logo h2 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.employee-sidebar-logo p {
+  color: #b9cbd5;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.employee-sidebar-menu {
+  margin-top: 30px;
+}
+
+.employee-menu-heading {
+  color: #9eb4c2;
+  font-size: 11px;
+  padding-left: 12px;
+  margin-bottom: 15px;
+}
+
+.employee-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 12px;
+  margin-bottom: 7px;
+  color: #dce6eb;
+  text-decoration: none;
+  border-radius: 7px;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.employee-sidebar-link:hover {
+  background-color: #294b63;
+  color: white;
+}
+
+.employee-sidebar-link.active {
+  background-color: #087E8B;
+  color: white;
+}
+
+.employee-sidebar-bottom {
+  margin-top: auto;
+  border-top: 1px solid #365166;
+  padding-top: 15px;
+}
+
+@media (max-width: 650px) {
+  .employee-sidebar {
+    width: 190px;
+  }
+}

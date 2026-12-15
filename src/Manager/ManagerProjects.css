@@ -1,0 +1,270 @@
+
+.manager-layout {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  align-items: stretch;
+}
+
+.manager-layout .manager-sidebar {
+  flex: 0 0 264px;
+  width: 264px;
+  min-height: 100vh;
+}
+
+.manager-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #f5f8fa;
+}
+
+.manager-projects-page {
+  padding: 30px;
+}
+
+.manager-projects-heading h1 {
+  color: #17344a;
+  margin-bottom: 8px;
+}
+
+.manager-projects-heading p {
+  color: #718096;
+  margin-bottom: 25px;
+}
+
+.manager-project-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.manager-project-card {
+  background: white;
+  padding: 22px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.manager-project-card h3 {
+  color: #718096;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.manager-project-card h2 {
+  color: #007c79;
+  font-size: 28px;
+  margin-top: 10px;
+}
+
+.manager-project-section,
+.manager-assign-section,
+.manager-task-section {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.manager-project-section h2,
+.manager-assign-section h2,
+.manager-task-section h2 {
+  color: #17344a;
+  margin-bottom: 20px;
+}
+
+.manager-project-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.manager-project-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  padding: 20px;
+}
+
+.manager-project-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.manager-project-top h3 {
+  color: #17344a;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.manager-project-top p,
+.manager-project-members p {
+  color: #718096;
+  font-size: 13px;
+}
+
+.project-status {
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 15px;
+  height: fit-content;
+  white-space: nowrap;
+}
+
+.project-status.completed {
+  background: #e2f5eb;
+  color: #218653;
+}
+
+.project-status.progress {
+  background: #fff3d9;
+  color: #a66b00;
+}
+
+.manager-project-progress {
+  margin: 22px 0;
+}
+
+.manager-progress-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 9px;
+  color: #526673;
+  font-size: 13px;
+}
+
+.manager-progress-bar {
+  width: 100%;
+  height: 8px;
+  background: #e8edf0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.manager-progress-fill {
+  height: 100%;
+  background: #007c79;
+  border-radius: 10px;
+}
+
+.manager-project-members strong {
+  color: #526673;
+  font-size: 13px;
+}
+
+.manager-project-members p {
+  margin-top: 6px;
+}
+
+.manager-assign-section form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  align-items: end;
+}
+
+.manager-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.manager-form-group label {
+  color: #526673;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.manager-form-group input,
+.manager-form-group select,
+.manager-task-table select {
+  padding: 11px;
+  border: 1px solid #dce3e8;
+  border-radius: 6px;
+  outline: none;
+  font-size: 13px;
+}
+
+.manager-form-group input:focus,
+.manager-form-group select:focus {
+  border-color: #007c79;
+}
+
+.manager-assign-button {
+  background: #007c79;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.manager-assign-button:hover {
+  background: #006562;
+}
+
+.manager-task-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.manager-task-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+.manager-task-table th,
+.manager-task-table td {
+  padding: 14px;
+  text-align: left;
+  border-bottom: 1px solid #edf0f2;
+  font-size: 13px;
+}
+
+.manager-task-table th {
+  background: #f5f8fa;
+  color: #526673;
+}
+
+.manager-task-table td {
+  color: #526673;
+}
+
+.manager-task-table select {
+  min-width: 130px;
+  background: white;
+}
+
+@media (max-width: 1000px) {
+  .manager-project-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .manager-assign-section form {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .manager-projects-page {
+    padding: 18px;
+  }
+
+  .manager-project-list {
+    grid-template-columns: 1fr;
+  }
+
+  .manager-project-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .manager-assign-section form {
+    grid-template-columns: 1fr;
+  }
+}

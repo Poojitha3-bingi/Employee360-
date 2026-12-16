@@ -1,170 +1,134 @@
 
-/* =====================================
-   MAIN HR LAYOUT
-===================================== */
+/* =================================
+   GLOBAL BOX SIZING
+================================= */
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
+/* =================================
+   MAIN LAYOUT
+================================= */
+
 .hr-layout {
+  display: flex;
   width: 100%;
-  min-height: 100vh;
   height: 100vh;
+  min-height: 100vh;
+
+  margin: 0;
+  padding: 0;
+
   overflow: hidden;
-  background-color: #f4f7fa;
-  position: relative;
+  background: #f4f7fa;
 }
 
-/* =====================================
-   MAIN SECTION BESIDE FIXED SIDEBAR
-===================================== */
+/* =================================
+   MAIN CONTENT WRAPPER
+================================= */
 
 .hr-main {
-  margin-left: 250px;
+  position: relative;
+
   width: calc(100% - 250px);
   height: 100vh;
 
-  display: flex;
-  flex-direction: column;
+  margin-left: 250px;
 
   min-width: 0;
-  max-width: calc(100% - 250px);
-
   overflow: hidden;
-  position: relative;
+
+  background: #f4f7fa;
 }
 
-/* =====================================
-   CONTENT BELOW FIXED NAVBAR
-===================================== */
+/* =================================
+   PAGE CONTENT
+================================= */
 
 .hr-content {
+  position: relative;
+
   width: 100%;
   height: calc(100vh - 85px);
 
   margin-top: 85px;
   padding: 25px 30px;
 
-  flex: 1;
   min-width: 0;
   min-height: 0;
 
   overflow-y: auto;
   overflow-x: hidden;
 
-  background-color: #f4f7fa;
+  background: #f4f7fa;
 }
 
-/* =====================================
-   DASHBOARD WIDTH FIX
-===================================== */
-
-.hr-content > * {
-  max-width: 100%;
-  min-width: 0;
-}
-
-/* Dashboard cards container */
-.stats-container,
-.dashboard-stats,
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-  width: 100%;
-  min-width: 0;
-}
-
-/* Individual cards */
-.stat-card {
-  width: 100%;
-  min-width: 0;
-}
-
-/* Tables should fit available content */
-table {
+/* Inner content wrapper */
+.hr-content-inner {
   width: 100%;
   max-width: 100%;
-  border-collapse: collapse;
-}
-
-/* Dashboard sections */
-.dashboard-section {
-  width: 100%;
   min-width: 0;
-  margin-bottom: 25px;
+
+  margin: 0 auto;
 }
 
-/* =====================================
-   SCROLLBAR STYLING
-===================================== */
+/* =================================
+   SCROLLBAR
+================================= */
 
 .hr-content::-webkit-scrollbar {
   width: 7px;
 }
 
 .hr-content::-webkit-scrollbar-track {
-  background: #f4f7fa;
+  background: transparent;
 }
 
 .hr-content::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #cbd5d8;
   border-radius: 10px;
 }
 
-/* =====================================
-   RESPONSIVE DESIGN
-===================================== */
+.hr-content::-webkit-scrollbar-thumb:hover {
+  background: #9eacad;
+}
 
-/* Tablets and smaller laptops */
-@media (max-width: 1100px) {
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media (max-width: 850px) {
   .hr-content {
-    padding: 22px 20px;
-  }
-
-  .stats-container,
-  .dashboard-stats,
-  .stats-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 20px;
   }
 }
 
-/* Small screens */
-@media (max-width: 768px) {
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 650px) {
   .hr-main {
-    margin-left: 220px;
     width: calc(100% - 220px);
-    max-width: calc(100% - 220px);
+    margin-left: 220px;
   }
 
   .hr-content {
+    height: calc(100vh - 75px);
+    margin-top: 75px;
     padding: 18px 15px;
   }
-
-  .stats-container,
-  .dashboard-stats,
-  .stats-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
 }
 
-/* Mobile screens */
-@media (max-width: 480px) {
-  .hr-main {
-    margin-left: 70px;
-    width: calc(100% - 70px);
-    max-width: calc(100% - 70px);
-  }
+/* =================================
+   VERY SMALL SCREENS
+================================= */
 
+@media (max-width: 450px) {
   .hr-content {
-    padding: 15px 10px;
-  }
-
-  .stats-container,
-  .dashboard-stats,
-  .stats-grid {
-    grid-template-columns: 1fr;
+    padding: 14px 10px;
   }
 }

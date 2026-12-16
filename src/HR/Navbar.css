@@ -1,93 +1,249 @@
-
+/* Navbar */
 .top-navbar {
   position: fixed;
   top: 0;
   left: 250px;
   right: 0;
-
   height: 85px;
-  box-sizing: border-box;
-
-  background-color: white;
-  padding: 18px 30px;
+  width: calc(100% - 250px);
 
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
 
-  border-bottom: 1px solid #e5e9ed;
-  gap: 20px;
+  padding: 0 30px;
+  background: #ffffff;
+  border-bottom: 1px solid #e8edf2;
 
-  z-index: 999;
+  z-index: 1000;
+  box-sizing: border-box;
 }
 
-.navbar-heading h3 {
+/* Left Section */
+.navbar-left {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.navbar-heading h2 {
   margin: 0;
-  color: #17344A;
+  color: #173b3d;
   font-size: 21px;
+  font-weight: 700;
 }
 
 .navbar-heading p {
-  margin: 6px 0 0;
-  color: #788894;
-  font-size: 13px;
+  margin: 5px 0 0;
+  color: #849399;
+  font-size: 12px;
 }
 
+/* Right Section */
 .navbar-right {
   display: flex;
   align-items: center;
   gap: 25px;
 }
 
-.navbar-right input {
-  width: 220px;
-  padding: 11px;
-  border: 1px solid #dce3e8;
-  border-radius: 6px;
-  outline: none;
+/* Search */
+.navbar-search {
+  width: 240px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 0 13px;
+  background: #f5f7f8;
+  border: 1px solid #edf0f2;
+  border-radius: 8px;
+
+  color: #89979b;
+  box-sizing: border-box;
 }
 
+.navbar-search input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+
+  font-size: 13px;
+  color: #344b4d;
+}
+
+.navbar-search input::placeholder {
+  color: #a0aaad;
+}
+
+/* Notifications */
+.notification-button {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  border: none;
+  background: transparent;
+  color: #526568;
+  border-radius: 8px;
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.notification-button:hover {
+  background: #f1f6f6;
+}
+
+.notification-dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+
+  width: 7px;
+  height: 7px;
+
+  background: #e85d5d;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+}
+
+/* Profile */
 .navbar-profile {
   display: flex;
   align-items: center;
   gap: 10px;
+
+  padding-left: 18px;
+  border-left: 1px solid #e8edf2;
+  cursor: pointer;
 }
 
-.profile-circle {
+.profile-avatar {
   width: 38px;
   height: 38px;
-  background-color: #087E8B;
-  color: white;
-  border-radius: 50%;
+
   display: flex;
-  justify-content: center;
   align-items: center;
-  font-weight: bold;
-}
+  justify-content: center;
 
-.navbar-profile h4 {
-  margin: 0;
+  background: #e0f1ed;
+  color: #087c70;
+
+  border-radius: 50%;
   font-size: 13px;
-  color: #17344A;
+  font-weight: 700;
 }
 
-.navbar-profile p {
+.profile-details h4 {
+  margin: 0;
+  color: #294548;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.profile-details span {
+  display: block;
+  margin-top: 3px;
+  color: #929fa2;
   font-size: 11px;
-  color: #788894;
-  margin: 5px 0 0;
 }
 
-@media (max-width: 850px) {
+.profile-chevron {
+  color: #829093;
+}
+
+/* Medium Screens */
+@media (max-width: 1000px) {
   .top-navbar {
-    padding: 12px 15px;
-    gap: 10px;
+    padding: 0 20px;
   }
 
   .navbar-right {
-    gap: 10px;
+    gap: 15px;
   }
 
-  .navbar-right input {
-    width: 150px;
+  .navbar-search {
+    width: 190px;
+  }
+}
+
+/* Small Screens */
+@media (max-width: 850px) {
+  .navbar-heading p {
+    display: none;
+  }
+
+  .navbar-search {
+    width: 160px;
+  }
+
+  .profile-details {
+    display: none;
+  }
+
+  .navbar-profile {
+    padding-left: 12px;
+  }
+}
+
+/* Mobile Layout */
+@media (max-width: 650px) {
+  .top-navbar {
+    left: 220px;
+    width: calc(100% - 220px);
+    height: 75px;
+    padding: 0 12px;
+  }
+
+  .navbar-heading h2 {
+    font-size: 16px;
+  }
+
+  .navbar-right {
+    gap: 8px;
+  }
+
+  .navbar-search {
+    width: 115px;
+    height: 35px;
+    padding: 0 8px;
+  }
+
+  .navbar-search input {
+    font-size: 11px;
+  }
+
+  .navbar-profile {
+    padding-left: 7px;
+  }
+
+  .profile-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .notification-button {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* Very Small Screens */
+@media (max-width: 450px) {
+  .navbar-search {
+    display: none;
+  }
+
+  .navbar-heading h2 {
+    font-size: 15px;
   }
 }

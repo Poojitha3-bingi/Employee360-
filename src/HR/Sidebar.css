@@ -1,7 +1,8 @@
 
-/* =================================
-   HR SIDEBAR - TEAL THEME
-================================= */
+/* =====================================
+   HR SIDEBAR - EMPLOYEE360
+   DARK TEAL THEME
+===================================== */
 
 .sidebar {
   position: fixed;
@@ -11,15 +12,22 @@
 
   width: 250px;
   height: 100vh;
+
   box-sizing: border-box;
 
-  background: linear-gradient(180deg, #064E4F 0%, #083F43 100%);
+  background: linear-gradient(
+    180deg,
+    #064E4F 0%,
+    #083F43 100%
+  );
+
   color: #ffffff;
 
   padding: 25px 15px;
 
   display: flex;
   flex-direction: column;
+
   flex-shrink: 0;
 
   overflow-y: auto;
@@ -28,89 +36,146 @@
   z-index: 1000;
 }
 
-/* SIDEBAR LOGO */
+/* =====================================
+   SIDEBAR LOGO
+===================================== */
 
 .sidebar-logo {
   padding: 0 12px 30px;
+
   border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+
+  flex-shrink: 0;
 }
 
 .sidebar-logo h2 {
   margin: 0;
+
   font-size: 25px;
   font-weight: 700;
+
   letter-spacing: 0.3px;
+
   color: #ffffff;
 }
 
 .sidebar-logo p {
   color: #B2D5D1;
+
   font-size: 12px;
-  margin-top: 7px;
+
+  margin: 7px 0 0;
 }
 
-/* SIDEBAR MENU */
+/* =====================================
+   SIDEBAR MENU
+===================================== */
 
 .sidebar-menu {
   margin-top: 30px;
+
+  width: 100%;
 }
 
 .menu-heading {
   color: #9CC5C0;
+
   font-size: 11px;
   font-weight: 600;
+
   letter-spacing: 1px;
+
   padding-left: 12px;
-  margin-bottom: 15px;
+
+  margin: 0 0 15px;
 }
 
-/* SIDEBAR LINKS */
+/* =====================================
+   SIDEBAR LINKS
+===================================== */
 
 .sidebar-link {
   display: flex;
   align-items: center;
+
   gap: 13px;
 
+  width: 100%;
+
   padding: 13px 12px;
+
   margin-bottom: 7px;
 
   color: #D5E8E5;
+
   text-decoration: none;
 
   border-radius: 8px;
+
   font-size: 14px;
   font-weight: 500;
 
-  transition: all 0.25s ease;
+  white-space: nowrap;
+
+  box-sizing: border-box;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
 }
 
-/* LUCIDE ICONS */
+.sidebar-link span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* =====================================
+   SIDEBAR ICONS
+===================================== */
 
 .sidebar-icon {
   flex-shrink: 0;
+
   width: 19px;
   height: 19px;
-  transition: transform 0.2s ease;
+
   color: #B2D5D1;
+
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
 }
 
-/* HOVER EFFECT */
+/* =====================================
+   HOVER EFFECT
+===================================== */
 
 .sidebar-link:hover {
   background-color: rgba(255, 255, 255, 0.12);
+
   color: #ffffff;
 }
 
 .sidebar-link:hover .sidebar-icon {
   transform: translateX(3px);
+
   color: #ffffff;
 }
 
-/* ACTIVE LINK */
+/* =====================================
+   ACTIVE MENU ITEM
+===================================== */
 
 .sidebar-link.active {
-  background: linear-gradient(90deg, #0D9488, #14B8A6);
+  background: linear-gradient(
+    90deg,
+    #0D9488,
+    #14B8A6
+  );
+
   color: #ffffff;
+
   font-weight: 600;
 
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
@@ -118,18 +183,27 @@
 
 .sidebar-link.active .sidebar-icon {
   color: #ffffff;
+
   stroke-width: 2.2;
 }
 
-/* SIDEBAR BOTTOM */
+/* =====================================
+   SIDEBAR BOTTOM / LOGOUT
+===================================== */
 
 .sidebar-bottom {
   margin-top: auto;
+
   border-top: 1px solid rgba(255, 255, 255, 0.15);
+
   padding-top: 15px;
+
+  flex-shrink: 0;
 }
 
-/* SCROLLBAR */
+/* =====================================
+   SCROLLBAR
+===================================== */
 
 .sidebar::-webkit-scrollbar {
   width: 5px;
@@ -141,13 +215,37 @@
 
 .sidebar::-webkit-scrollbar-thumb {
   background: #267C78;
+
   border-radius: 10px;
 }
 
-/* RESPONSIVE */
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: #36A49B;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
 
 @media (max-width: 650px) {
+
   .sidebar {
     width: 220px;
+
+    padding: 20px 12px;
   }
+
+  .sidebar-logo h2 {
+    font-size: 22px;
+  }
+
+  .sidebar-menu {
+    margin-top: 22px;
+  }
+
+  .sidebar-link {
+    padding: 12px 10px;
+    font-size: 13px;
+  }
+
 }

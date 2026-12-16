@@ -1,24 +1,12 @@
 
-* {
+.hr-dashboard {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   box-sizing: border-box;
 }
 
-.hr-layout {
-  display: flex;
-  min-height: 100vh;
-  background-color: #f4f7f9;
-}
-
-.hr-main {
-  flex: 1;
-  min-width: 0;
-}
-
-.hr-content {
-  padding: 30px;
-}
-
-.hr-content > h2 {
+.hr-dashboard h2 {
   color: #17344A;
   margin-bottom: 8px;
   font-size: 24px;
@@ -30,32 +18,33 @@
   margin-bottom: 25px;
 }
 
-/* Error Message */
-
 .hr-dashboard-error {
   color: #c53030;
-  background-color: #fde8e8;
+  background: #fde8e8;
   border: 1px solid #f5c2c2;
   padding: 12px 15px;
   border-radius: 6px;
   margin-bottom: 18px;
-  font-size: 13px;
 }
 
-/* Statistics Cards */
+/* Statistics */
 
 .hr-stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
+  width: 100%;
   margin-bottom: 30px;
 }
 
 .hr-card {
-  background-color: white;
+  min-width: 0;
+  width: 100%;
+  background: white;
   padding: 22px;
   border-radius: 9px;
   border: 1px solid #e6ebef;
+  overflow-wrap: anywhere;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -88,16 +77,17 @@
   margin: 0;
 }
 
-/* Recent Employees */
+/* Tables and approvals */
 
 .hr-table-section,
 .hr-approval-section {
-  background-color: white;
+  width: 100%;
+  min-width: 0;
+  background: white;
   padding: 23px;
   border-radius: 9px;
   border: 1px solid #e6ebef;
   margin-bottom: 25px;
-  overflow-x: auto;
 }
 
 .section-heading {
@@ -115,17 +105,12 @@
 }
 
 .section-heading button {
-  background-color: #087E8B;
+  background: #087E8B;
   color: white;
   border: none;
   padding: 9px 15px;
   border-radius: 5px;
   cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.section-heading button:hover {
-  background-color: #066873;
 }
 
 .section-heading a {
@@ -134,13 +119,14 @@
 
 .hr-table-wrapper {
   width: 100%;
+  min-width: 0;
   overflow-x: auto;
 }
 
-.hr-table-section table {
+.hr-table-wrapper table {
   width: 100%;
-  border-collapse: collapse;
   min-width: 650px;
+  border-collapse: collapse;
 }
 
 .hr-table-section th,
@@ -153,7 +139,7 @@
 
 .hr-table-section th {
   color: #71818c;
-  background-color: #f8fafb;
+  background: #f8fafb;
   font-weight: 600;
 }
 
@@ -173,16 +159,16 @@
 }
 
 .status-active {
-  background-color: #e5f6ed;
+  background: #e5f6ed;
   color: #18834d;
 }
 
 .status-pending {
-  background-color: #fff3dc;
+  background: #fff3dc;
   color: #a66b08;
 }
 
-/* Document Approvals */
+/* Approvals */
 
 .hr-approval-section h3 {
   margin-bottom: 15px;
@@ -215,17 +201,13 @@
 
 /* Responsive */
 
-@media (max-width: 1050px) {
+@media (max-width: 1100px) {
   .hr-stats {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 650px) {
-  .hr-content {
-    padding: 18px;
-  }
-
   .hr-stats {
     grid-template-columns: 1fr;
   }
@@ -233,13 +215,5 @@
   .hr-table-section,
   .hr-approval-section {
     padding: 16px;
-  }
-
-  .section-heading {
-    align-items: flex-start;
-  }
-
-  .sidebar {
-    width: 190px;
   }
 }

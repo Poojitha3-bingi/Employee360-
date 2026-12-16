@@ -1,8 +1,6 @@
 
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import Sidebar from "./Sidebar.jsx";
-import Navbar from "./Navbar.jsx";
 import API from "../api/axios";
 import "./HRDashboard.css";
 
@@ -13,7 +11,6 @@ function HRDashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Fetch HR dashboard data
   const fetchDashboardData = async () => {
     try {
       setLoading(true);
@@ -39,7 +36,7 @@ function HRDashboard() {
         );
       }
 
-      if (results.every((result) => result.status === "rejected")) {
+      if (results.every(r => r.status === "rejected")) {
         setError("Unable to load dashboard information.");
       }
     } catch (error) {
@@ -56,14 +53,13 @@ function HRDashboard() {
     fetchDashboardData();
   }, []);
 
-  // Calculate dashboard statistics
   const totalEmployees = employees.length;
 
   const activeEmployees = employees.filter(
-    (employee) => employee.status === "Active"
+    employee => employee.status === "Active"
   ).length;
 
-  const newJoiners = employees.filter((employee) => {
+  const newJoiners = employees.filter(employee => {
     const joiningDate =
       employee.dateOfJoining ||
       employee.employeeProfile?.dateOfJoining;
@@ -80,11 +76,11 @@ function HRDashboard() {
   }).length;
 
   const pendingDocuments = documents.filter(
-    (document) => document.status === "Pending"
+    document => document.status === "Pending"
   );
 
   const pendingResignations = resignations.filter(
-    (request) => request.status === "Forwarded to HR"
+    request => request.status === "Forwarded to HR"
   ).length;
 
   const stats = [
@@ -114,22 +110,16 @@ function HRDashboard() {
     }
   ];
 
-  const getDepartment = (employee) => {
-    return (
-      employee.department ||
-      employee.employeeProfile?.department ||
-      "Not assigned"
-    );
-  };
+  const getDepartment = employee =>
+    employee.department ||
+    employee.employeeProfile?.department ||
+    "Not assigned";
 
-  const getJoiningDate = (employee) => {
-    return (
-      employee.dateOfJoining ||
-      employee.employeeProfile?.dateOfJoining
-    );
-  };
+  const getJoiningDate = employee =>
+    employee.dateOfJoining ||
+    employee.employeeProfile?.dateOfJoining;
 
-  const formatDate = (date) => {
+  const formatDate = date => {
     if (!date) return "Not available";
 
     return new Date(date).toLocaleDateString("en-IN", {
@@ -150,161 +140,131 @@ function HRDashboard() {
   const recentPendingDocuments = pendingDocuments.slice(0, 5);
 
   return (
-    <div className="hr-layout">
+    <div className="hr-dashboard">
 
-      <Sidebar />
+      <h2>Dashboard Overview</h2>
 
-      <div className="hr-main">
+      <p className="hr-description">
+        Here's what's happening in your organization.
+      </p>
 
-        <Navbar />
+      {error && (
+        <p className="hr-dashboard-error">{error}</p>
+      )}
 
-        <div className="hr-content">
+      {loading ? (
+        <p>Loading dashboard information...</p>
+      ) : (
+        <>
 
-          <h2>Dashboard Overview</h2>
+          {/* Statistics Cards */}
 
-          <p className="hr-description">
-            Here's what's happening in your organization.
-          </p>
+          <div className="hr-stats">
+            {stats.map(item => (
+              <div className="hr-card" key={item.title}>
 
-          {error && (
-            <p className="hr-dashboard-error">{error}</p>
-          )}
-
-          {loading ? (
-            <p>Loading dashboard information...</p>
-          ) : (
-            <>
-
-              {/* Statistics Cards */}
-
-              <div className="hr-stats">
-
-                {stats.map((item) => (
-                  <div className="hr-card" key={item.title}>
-
-                    <div className="hr-card-icon">
-                      {item.icon}
-                    </div>
-
-                    <h4>{item.title}</h4>
-
-                    <h2>{item.value}</h2>
-
-                    <p>{item.description}</p>
-
-                  </div>
-                ))}
-
-              </div>
-
-              {/* Recent Employees Table */}
-
-              <div className="hr-table-section">
-
-                <div className="section-heading">
-                  <h3>Recent Employees</h3>
-                  <Link to="/hr-employees">
-                    <button>View All</button>
-                  </Link>
+                <div className="hr-card-icon">
+                  {item.icon}
                 </div>
 
-                <div className="hr-table-wrapper">
-                  <table>
+                <h4>{item.title}</h4>
+                <h2>{item.value}</h2>
+                <p>{item.description}</p>
 
-                    <thead>
-                      <tr>
-                        <th>Employee Name</th>
-                        <th>Email</th>
-                        <th>Department</th>
-                        <th>Joining Date</th>
-                        <th>Status</th>
-                      </tr>
-                    </thead>
+              </div>
+            ))}
+          </div>
 
-                    <tbody>
+          {/* Recent Employees */}
 
-                      {recentEmployees.map((employee) => (
-                        <tr key={employee._id}>
+          <div className="hr-table-section">
 
-                          <td>{employee.name}</td>
+            <div className="section-heading">
+              <h3>Recent Employees</h3>
 
-                          <td>{employee.email}</td>
+              <Link to="/employees">
+                <button>View All</button>
+              </Link>
+            </div>
 
-                          <td>{getDepartment(employee)}</td>
+            <div className="hr-table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Employee Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Joining Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
 
-                          <td>
-                            {formatDate(getJoiningDate(employee))}
-                          </td>
+                <tbody>
+                  {recentEmployees.map(employee => (
+                    <tr key={employee._id}>
+                      <td>{employee.name}</td>
+                      <td>{employee.email}</td>
+                      <td>{getDepartment(employee)}</td>
+                      <td>
+                        {formatDate(getJoiningDate(employee))}
+                      </td>
+                      <td>
+                        <span className={
+                          employee.status === "Active"
+                            ? "status-active"
+                            : "status-pending"
+                        }>
+                          {employee.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
 
-                          <td>
-                            <span
-                              className={
-                                employee.status === "Active"
-                                  ? "status-active"
-                                  : "status-pending"
-                              }
-                            >
-                              {employee.status}
-                            </span>
-                          </td>
+                  {recentEmployees.length === 0 && (
+                    <tr>
+                      <td colSpan="5">
+                        No employees found.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
 
-                        </tr>
-                      ))}
+          </div>
 
-                      {recentEmployees.length === 0 && (
-                        <tr>
-                          <td colSpan="5">
-                            No employees found.
-                          </td>
-                        </tr>
-                      )}
+          {/* Pending Document Approvals */}
 
-                    </tbody>
+          <div className="hr-approval-section">
 
-                  </table>
+            <h3>Pending Document Approvals</h3>
+
+            {recentPendingDocuments.map(document => (
+              <div className="approval-item" key={document._id}>
+
+                <div>
+                  <h4>
+                    {document.user?.name || "Employee"}
+                  </h4>
+
+                  <p>{document.documentType}</p>
                 </div>
 
-              </div>
-
-              {/* Pending Document Approvals */}
-
-              <div className="hr-approval-section">
-
-                <h3>Pending Document Approvals</h3>
-
-                {recentPendingDocuments.map((document) => (
-                  <div
-                    className="approval-item"
-                    key={document._id}
-                  >
-
-                    <div>
-                      <h4>
-                        {document.user?.name || "Employee"}
-                      </h4>
-
-                      <p>{document.documentType}</p>
-                    </div>
-
-                    <span className="status-pending">
-                      Pending
-                    </span>
-
-                  </div>
-                ))}
-
-                {recentPendingDocuments.length === 0 && (
-                  <p>No pending documents to review.</p>
-                )}
+                <span className="status-pending">
+                  Pending
+                </span>
 
               </div>
+            ))}
 
-            </>
-          )}
+            {recentPendingDocuments.length === 0 && (
+              <p>No pending documents to review.</p>
+            )}
 
-        </div>
+          </div>
 
-      </div>
+        </>
+      )}
 
     </div>
   );

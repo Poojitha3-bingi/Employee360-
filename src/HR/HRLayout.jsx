@@ -1,29 +1,33 @@
 
+import React from "react";
 import { Outlet } from "react-router-dom";
+
 import Sidebar from "./Sidebar";
 import Navbar from "./Navbar";
+
 import "./HRLayout.css";
 
 function HRLayout() {
   return (
     <div className="hr-layout">
 
-      {/* Fixed Sidebar */}
+      {/* Sidebar */}
       <Sidebar />
 
       {/* Main Section */}
       <div className="hr-main">
 
-        {/* Fixed Top Navbar */}
+        {/* Top Navbar */}
         <Navbar />
 
-        {/* Scrollable Page Content */}
+        {/* Page Content */}
         <main className="hr-content">
-          <Outlet />
+          <div className="hr-content-inner">
+            <Outlet />
+          </div>
         </main>
 
       </div>
-
     </div>
   );
 }

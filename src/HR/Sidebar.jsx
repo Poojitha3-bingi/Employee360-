@@ -1,5 +1,6 @@
 
 import { Link, useLocation } from "react-router-dom";
+
 import {
   LayoutDashboard,
   Users,
@@ -49,17 +50,29 @@ function Sidebar() {
 
   return (
     <aside className="sidebar">
+
+      {/* Logo Section */}
+
       <div className="sidebar-logo">
         <h2>Employee360</h2>
         <p>Employee Management</p>
       </div>
 
+      {/* Navigation Menu */}
+
       <nav className="sidebar-menu">
-        <p className="menu-heading">MAIN MENU</p>
+
+        <p className="menu-heading">
+          MAIN MENU
+        </p>
 
         {menuItems.map((item) => {
           const Icon = item.icon;
-          const isActive = location.pathname === item.path;
+
+          const isActive =
+            location.pathname === item.path ||
+            (item.path !== "/hr-dashboard" &&
+              location.pathname.startsWith(item.path + "/"));
 
           return (
             <Link
@@ -67,23 +80,39 @@ function Sidebar() {
               to={item.path}
               className={`sidebar-link ${isActive ? "active" : ""}`}
             >
+
               <Icon
                 size={19}
                 strokeWidth={1.8}
                 className="sidebar-icon"
               />
+
               <span>{item.name}</span>
+
             </Link>
           );
         })}
+
       </nav>
 
+      {/* Bottom Section */}
+
       <div className="sidebar-bottom">
+
         <Link to="/" className="sidebar-link">
-          <DoorOpen size={19} strokeWidth={1.8} className="sidebar-icon" />
+
+          <DoorOpen
+            size={19}
+            strokeWidth={1.8}
+            className="sidebar-icon"
+          />
+
           <span>Logout</span>
+
         </Link>
+
       </div>
+
     </aside>
   );
 }

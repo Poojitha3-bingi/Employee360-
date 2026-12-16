@@ -1,39 +1,53 @@
-
+import React from "react";
+import { Search, Bell, ChevronDown } from "lucide-react";
 import "./Navbar.css";
 
-function Navbar({
-  title = "HR Dashboard",
-  subtitle = "Welcome back! Here's your employee overview."
-}) {
+function Navbar() {
   return (
-    <div className="top-navbar">
-
-      <div className="navbar-heading">
-        <h3>{title}</h3>
-        <p>{subtitle}</p>
+    <header className="top-navbar">
+      {/* Left Section */}
+      <div className="navbar-left">
+        <div className="navbar-heading">
+          <h2>HR Dashboard</h2>
+          <p>Welcome back! Here's your employee overview.</p>
+        </div>
       </div>
 
+      {/* Right Section */}
       <div className="navbar-right">
-
-        <input
-          type="text"
-          placeholder="Search employees..."
-        />
-
-        <div className="navbar-profile">
-
-          <div className="profile-circle">H</div>
-
-          <div>
-            <h4>HR Manager</h4>
-            <p>Administrator</p>
-          </div>
-
+        {/* Search */}
+        <div className="navbar-search">
+          <Search size={18} />
+          <input
+            type="text"
+            placeholder="Search employees..."
+            aria-label="Search employees"
+          />
         </div>
 
-      </div>
+        {/* Notifications */}
+        <button
+          type="button"
+          className="notification-button"
+          aria-label="Notifications"
+        >
+          <Bell size={21} />
+          <span className="notification-dot"></span>
+        </button>
 
-    </div>
+        {/* Profile */}
+        <div className="navbar-profile">
+          <div className="profile-avatar">HR</div>
+
+          <div className="profile-details">
+            <h4>HR Manager</h4>
+            <span>Administrator</span>
+          </div>
+
+          <ChevronDown size={17} className="profile-chevron" />
+        </div>
+      </div>
+    </header>
   );
 }
 

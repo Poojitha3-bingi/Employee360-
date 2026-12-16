@@ -1,46 +1,170 @@
 
-/* Main HR layout */
-.hr-layout {
-  width: 100%;
-  height: 100vh;
-  overflow: hidden;
-  background-color: #f4f7fa;
+/* =====================================
+   MAIN HR LAYOUT
+===================================== */
+
+* {
   box-sizing: border-box;
 }
 
-/* Main section beside fixed sidebar */
+.hr-layout {
+  width: 100%;
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #f4f7fa;
+  position: relative;
+}
+
+/* =====================================
+   MAIN SECTION BESIDE FIXED SIDEBAR
+===================================== */
+
 .hr-main {
   margin-left: 250px;
   width: calc(100% - 250px);
   height: 100vh;
+
   display: flex;
   flex-direction: column;
+
   min-width: 0;
+  max-width: calc(100% - 250px);
+
   overflow: hidden;
-  box-sizing: border-box;
+  position: relative;
 }
 
-/* Content below fixed navbar */
+/* =====================================
+   CONTENT BELOW FIXED NAVBAR
+===================================== */
+
 .hr-content {
   width: 100%;
   height: calc(100vh - 85px);
+
   margin-top: 85px;
   padding: 25px 30px;
-  box-sizing: border-box;
+
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+
   overflow-y: auto;
   overflow-x: hidden;
-  min-width: 0;
-  flex: 1;
+
+  background-color: #f4f7fa;
 }
 
-/* Responsive layout */
-@media (max-width: 650px) {
+/* =====================================
+   DASHBOARD WIDTH FIX
+===================================== */
+
+.hr-content > * {
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Dashboard cards container */
+.stats-container,
+.dashboard-stats,
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Individual cards */
+.stat-card {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Tables should fit available content */
+table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+}
+
+/* Dashboard sections */
+.dashboard-section {
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 25px;
+}
+
+/* =====================================
+   SCROLLBAR STYLING
+===================================== */
+
+.hr-content::-webkit-scrollbar {
+  width: 7px;
+}
+
+.hr-content::-webkit-scrollbar-track {
+  background: #f4f7fa;
+}
+
+.hr-content::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+/* Tablets and smaller laptops */
+@media (max-width: 1100px) {
+  .hr-content {
+    padding: 22px 20px;
+  }
+
+  .stats-container,
+  .dashboard-stats,
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Small screens */
+@media (max-width: 768px) {
   .hr-main {
     margin-left: 220px;
     width: calc(100% - 220px);
+    max-width: calc(100% - 220px);
   }
 
   .hr-content {
     padding: 18px 15px;
+  }
+
+  .stats-container,
+  .dashboard-stats,
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+/* Mobile screens */
+@media (max-width: 480px) {
+  .hr-main {
+    margin-left: 70px;
+    width: calc(100% - 70px);
+    max-width: calc(100% - 70px);
+  }
+
+  .hr-content {
+    padding: 15px 10px;
+  }
+
+  .stats-container,
+  .dashboard-stats,
+  .stats-grid {
+    grid-template-columns: 1fr;
   }
 }

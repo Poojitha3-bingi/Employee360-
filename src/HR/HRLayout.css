@@ -30,9 +30,11 @@ body {
 .hr-layout {
   display: flex;
   width: 100%;
-  min-height: 100vh;
+  height: 100vh;
+  min-height: 0;
   margin: 0;
   padding: 0;
+  overflow: hidden;
   background: #f4f7fa;
 }
 
@@ -46,8 +48,9 @@ body {
   flex-direction: column;
 
   width: calc(100% - 250px);
+  height: 100vh;
   min-width: 0;
-  min-height: 100vh;
+  min-height: 0;
 
   margin-left: 250px;
   background: #f4f7fa;
@@ -60,7 +63,11 @@ body {
 ================================= */
 
 .hr-main > header {
-  flex-shrink: 0;
+  position: relative;
+  flex: 0 0 85px;
+  width: 100%;
+  min-width: 0;
+  z-index: 1001;
 }
 
 /* =================================
@@ -68,7 +75,7 @@ body {
 ================================= */
 
 .hr-content {
-  flex: 1;
+  flex: 1 1 auto;
   display: block;
 
   width: 100%;
@@ -130,6 +137,10 @@ body {
   .hr-main {
     width: calc(100% - 220px);
     margin-left: 220px;
+  }
+
+  .hr-main > header {
+    flex-basis: 75px;
   }
 
   .hr-content {

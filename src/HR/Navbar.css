@@ -1,11 +1,17 @@
-/* Navbar */
+
+/* =================================
+   NAVBAR
+================================= */
+
 .top-navbar {
-  position: fixed;
-  top: 0;
-  left: 250px;
-  right: 0;
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+
   height: 85px;
-  width: calc(100% - 250px);
+  width: 100%;
+  flex-shrink: 0;
 
   display: flex;
   align-items: center;
@@ -15,11 +21,12 @@
   background: #ffffff;
   border-bottom: 1px solid #e8edf2;
 
-  z-index: 1000;
+  z-index: 1001;
   box-sizing: border-box;
 }
 
 /* Left Section */
+
 .navbar-left {
   display: flex;
   align-items: center;
@@ -40,6 +47,7 @@
 }
 
 /* Right Section */
+
 .navbar-right {
   display: flex;
   align-items: center;
@@ -47,6 +55,7 @@
 }
 
 /* Search */
+
 .navbar-search {
   width: 240px;
   height: 40px;
@@ -80,6 +89,7 @@
 }
 
 /* Notifications */
+
 .notification-button {
   position: relative;
 
@@ -117,6 +127,7 @@
 }
 
 /* Profile */
+
 .navbar-profile {
   display: flex;
   align-items: center;
@@ -162,6 +173,7 @@
 }
 
 /* Medium Screens */
+
 @media (max-width: 1000px) {
   .top-navbar {
     padding: 0 20px;
@@ -177,6 +189,7 @@
 }
 
 /* Small Screens */
+
 @media (max-width: 850px) {
   .navbar-heading p {
     display: none;
@@ -196,10 +209,9 @@
 }
 
 /* Mobile Layout */
+
 @media (max-width: 650px) {
   .top-navbar {
-    left: 220px;
-    width: calc(100% - 220px);
     height: 75px;
     padding: 0 12px;
   }
@@ -238,6 +250,7 @@
 }
 
 /* Very Small Screens */
+
 @media (max-width: 450px) {
   .navbar-search {
     display: none;

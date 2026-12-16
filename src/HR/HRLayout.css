@@ -1,6 +1,6 @@
 
 /* =================================
-   GLOBAL BOX SIZING
+   GLOBAL RESET
 ================================= */
 
 *,
@@ -9,105 +9,110 @@
   box-sizing: border-box;
 }
 
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #f4f7fa;
+  font-family: Arial, sans-serif;
+}
+
 /* =================================
-   MAIN LAYOUT
+   DASHBOARD LAYOUT
 ================================= */
 
 .hr-layout {
-  display: flex;
   width: 100%;
-  height: 100vh;
   min-height: 100vh;
-
   margin: 0;
   padding: 0;
-
-  overflow: hidden;
   background: #f4f7fa;
 }
 
 /* =================================
-   MAIN CONTENT WRAPPER
+   MAIN CONTENT AREA
 ================================= */
 
 .hr-main {
   position: relative;
-
   width: calc(100% - 250px);
-  height: 100vh;
-
-  margin-left: 250px;
-
   min-width: 0;
-  overflow: hidden;
-
+  min-height: 100vh;
+  margin-left: 250px;
+  display: flex;
+  flex-direction: column;
   background: #f4f7fa;
+  overflow-x: hidden;
 }
 
 /* =================================
-   PAGE CONTENT
+   COMMON PAGE CONTENT
 ================================= */
 
-.hr-content {
-  position: relative;
-
+.hr-content,
+.employees-content {
+  flex: 1;
   width: 100%;
-  height: calc(100vh - 85px);
-
-  margin-top: 85px;
-  padding: 25px 30px;
-
+  max-width: none;
   min-width: 0;
   min-height: 0;
-
-  overflow-y: auto;
-  overflow-x: hidden;
-
+  margin: 0;
+  padding: 35px 40px;
   background: #f4f7fa;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
-/* Inner content wrapper */
+/* =================================
+   INNER CONTENT
+================================= */
+
 .hr-content-inner {
   width: 100%;
-  max-width: 100%;
+  max-width: none;
   min-width: 0;
-
-  margin: 0 auto;
+  margin: 0;
 }
 
 /* =================================
    SCROLLBAR
 ================================= */
 
-.hr-content::-webkit-scrollbar {
+.hr-content::-webkit-scrollbar,
+.employees-content::-webkit-scrollbar {
   width: 7px;
 }
 
-.hr-content::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.hr-content::-webkit-scrollbar-thumb {
+.hr-content::-webkit-scrollbar-thumb,
+.employees-content::-webkit-scrollbar-thumb {
   background: #cbd5d8;
   border-radius: 10px;
 }
 
-.hr-content::-webkit-scrollbar-thumb:hover {
-  background: #9eacad;
+.hr-content::-webkit-scrollbar-track,
+.employees-content::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 /* =================================
-   TABLET RESPONSIVE
+   TABLET
 ================================= */
 
 @media (max-width: 850px) {
-  .hr-content {
-    padding: 20px;
+  .hr-content,
+  .employees-content {
+    padding: 25px 22px;
   }
 }
 
 /* =================================
-   MOBILE RESPONSIVE
+   MOBILE
 ================================= */
 
 @media (max-width: 650px) {
@@ -116,19 +121,15 @@
     margin-left: 220px;
   }
 
-  .hr-content {
-    height: calc(100vh - 75px);
-    margin-top: 75px;
-    padding: 18px 15px;
+  .hr-content,
+  .employees-content {
+    padding: 20px 15px;
   }
 }
 
-/* =================================
-   VERY SMALL SCREENS
-================================= */
-
 @media (max-width: 450px) {
-  .hr-content {
-    padding: 14px 10px;
+  .hr-content,
+  .employees-content {
+    padding: 15px 10px;
   }
 }

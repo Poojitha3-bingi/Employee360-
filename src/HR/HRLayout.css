@@ -28,7 +28,7 @@ body {
 ================================= */
 
 .hr-layout {
-  display: block;
+  display: flex;
   width: 100%;
   min-height: 100vh;
   margin: 0;
@@ -52,11 +52,11 @@ body {
   margin-left: 250px;
   background: #f4f7fa;
 
-  overflow-x: hidden;
+  overflow: hidden;
 }
 
 /* =================================
-   NAVBAR SPACE
+   NAVBAR
 ================================= */
 
 .hr-main > header {
@@ -91,7 +91,6 @@ body {
 
 .hr-content-inner {
   display: block;
-
   width: 100%;
   max-width: 100%;
   min-width: 0;

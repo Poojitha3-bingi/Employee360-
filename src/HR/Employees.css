@@ -1,9 +1,42 @@
 
-.employees-content {
-  padding: 30px;
+/* ==============================
+   MAIN DASHBOARD LAYOUT
+================================ */
+
+.hr-layout {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
 }
 
+.hr-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f4f7fa;
+  overflow-x: hidden;
+}
+
+/* ==============================
+   EMPLOYEES PAGE
+================================ */
+
+.employees-content {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 35px 30px;
+  box-sizing: border-box;
+}
+
+/* ==============================
+   PAGE HEADING
+================================ */
+
 .employees-heading {
+  width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -15,6 +48,7 @@
   color: #17344A;
   margin: 0 0 8px;
   font-size: 24px;
+  font-weight: 700;
 }
 
 .employees-heading p {
@@ -23,24 +57,36 @@
   margin: 0;
 }
 
-.add-employee-btn,
-.save-btn {
+/* ==============================
+   ADD EMPLOYEE BUTTON
+================================ */
+
+.add-employee-btn {
   background-color: #087E8B;
   color: white;
   border: none;
   padding: 11px 18px;
   border-radius: 6px;
   cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: 0.2s;
 }
 
-.add-employee-btn:hover,
-.save-btn:hover {
+.add-employee-btn:hover {
   background-color: #066b76;
 }
 
+/* ==============================
+   FORM AND EMPLOYEE CARDS
+================================ */
+
 .employee-form-card,
 .employee-list-card {
-  background-color: white;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #ffffff;
   padding: 25px;
   border: 1px solid #e6ebef;
   border-radius: 9px;
@@ -51,18 +97,26 @@
 .employee-list-heading h3 {
   color: #17344A;
   margin: 0 0 20px;
+  font-size: 18px;
+  font-weight: 650;
 }
+
+/* ==============================
+   EMPLOYEE FORM GRID
+================================ */
 
 .employee-form-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
+  width: 100%;
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
 }
 
 .form-group label {
@@ -73,22 +127,31 @@
 
 .form-group input,
 .form-group select {
-  padding: 11px;
+  width: 100%;
+  height: 42px;
+  padding: 10px 12px;
   border: 1px solid #dce3e8;
   border-radius: 6px;
   outline: none;
   font-size: 13px;
-  width: 100%;
+  color: #34495e;
+  background-color: #ffffff;
   box-sizing: border-box;
 }
 
 .form-group input:focus,
 .form-group select:focus {
   border-color: #087E8B;
+  box-shadow: 0 0 0 2px rgba(8, 126, 139, 0.08);
 }
+
+/* ==============================
+   FORM BUTTONS
+================================ */
 
 .employee-form-buttons {
   display: flex;
+  align-items: center;
   gap: 12px;
   margin-top: 22px;
 }
@@ -99,6 +162,17 @@
   border-radius: 6px;
   cursor: pointer;
   border: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.save-btn {
+  background-color: #087E8B;
+  color: white;
+}
+
+.save-btn:hover {
+  background-color: #066b76;
 }
 
 .cancel-btn {
@@ -106,7 +180,16 @@
   color: #526673;
 }
 
+.cancel-btn:hover {
+  background-color: #dfe6eb;
+}
+
+/* ==============================
+   EMPLOYEE LIST HEADER
+================================ */
+
 .employee-list-heading {
+  width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -115,7 +198,7 @@
 }
 
 .employee-list-heading h3 {
-  margin-bottom: 6px;
+  margin: 0 0 6px;
 }
 
 .employee-list-heading p {
@@ -126,11 +209,23 @@
 
 .employee-list-heading input {
   width: 280px;
-  padding: 11px;
+  max-width: 100%;
+  height: 40px;
+  padding: 10px 12px;
   border: 1px solid #dce3e8;
   border-radius: 6px;
   outline: none;
+  font-size: 13px;
+  box-sizing: border-box;
 }
+
+.employee-list-heading input:focus {
+  border-color: #087E8B;
+}
+
+/* ==============================
+   EMPLOYEE TABLE
+================================ */
 
 .employee-table-wrapper {
   width: 100%;
@@ -139,8 +234,9 @@
 
 .employee-table {
   width: 100%;
-  border-collapse: collapse;
   min-width: 950px;
+  border-collapse: collapse;
+  border-spacing: 0;
 }
 
 .employee-table th,
@@ -155,11 +251,20 @@
 .employee-table th {
   background-color: #f8fafb;
   color: #71818c;
+  font-weight: 600;
 }
 
 .employee-table td {
   color: #34495e;
 }
+
+.employee-table tbody tr:hover {
+  background-color: #fafcfd;
+}
+
+/* ==============================
+   EMPLOYEE STATUS
+================================ */
 
 .employee-active,
 .employee-pending {
@@ -167,6 +272,7 @@
   padding: 6px 11px;
   border-radius: 20px;
   font-size: 11px;
+  font-weight: 600;
 }
 
 .employee-active {
@@ -179,8 +285,13 @@
   color: #a66b08;
 }
 
+/* ==============================
+   ACTION BUTTONS
+================================ */
+
 .employee-actions {
   display: flex;
+  align-items: center;
   gap: 7px;
 }
 
@@ -191,6 +302,7 @@
   border-radius: 5px;
   cursor: pointer;
   font-size: 11px;
+  font-weight: 600;
 }
 
 .edit-btn {
@@ -198,16 +310,47 @@
   color: #17658a;
 }
 
+.edit-btn:hover {
+  background-color: #d2e7f1;
+}
+
 .delete-btn {
   background-color: #fdeaea;
   color: #c0392b;
 }
+
+.delete-btn:hover {
+  background-color: #fbd5d5;
+}
+
+/* ==============================
+   EMPTY EMPLOYEE MESSAGE
+================================ */
 
 .no-employees {
   text-align: center !important;
   padding: 25px !important;
   color: #8997a0 !important;
 }
+
+/* ==============================
+   TABLET RESPONSIVE
+================================ */
+
+@media (max-width: 900px) {
+  .employees-content {
+    padding: 25px 20px;
+  }
+
+  .employee-form-card,
+  .employee-list-card {
+    padding: 20px;
+  }
+}
+
+/* ==============================
+   MOBILE RESPONSIVE
+================================ */
 
 @media (max-width: 750px) {
   .employees-content {
@@ -216,16 +359,42 @@
 
   .employees-heading,
   .employee-list-heading {
-    align-items: flex-start;
     flex-direction: column;
+    align-items: flex-start;
   }
 
   .employee-list-heading input {
     width: 100%;
-    box-sizing: border-box;
   }
 
   .employee-form-grid {
     grid-template-columns: 1fr;
+  }
+
+  .employee-form-card,
+  .employee-list-card {
+    padding: 16px;
+  }
+
+  .employee-table {
+    min-width: 950px;
+  }
+}
+
+@media (max-width: 480px) {
+  .employees-content {
+    padding: 14px;
+  }
+
+  .employees-heading h2 {
+    font-size: 21px;
+  }
+
+  .add-employee-btn {
+    width: 100%;
+  }
+
+  .employee-form-buttons {
+    flex-wrap: wrap;
   }
 }

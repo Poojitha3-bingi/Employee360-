@@ -53,7 +53,6 @@ function Employees() {
   const [editingId, setEditingId] = useState(null);
   const [showForm, setShowForm] = useState(false);
 
-  // Update form values when the user types
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -61,11 +60,10 @@ function Employees() {
     });
   };
 
-  // Add a new employee or update an existing employee
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (editingId) {
+    if (editingId !== null) {
       setEmployees(
         employees.map((employee) =>
           employee.id === editingId
@@ -88,7 +86,6 @@ function Employees() {
     setShowForm(false);
   };
 
-  // Load employee details into the form for editing
   const handleEdit = (employee) => {
     setFormData({
       name: employee.name,
@@ -104,7 +101,6 @@ function Employees() {
     setShowForm(true);
   };
 
-  // Delete an employee
   const handleDelete = (id) => {
     const confirmDelete = window.confirm(
       "Are you sure you want to delete this employee?"
@@ -117,18 +113,17 @@ function Employees() {
     }
   };
 
-  // Search employees by name or email
-  const filteredEmployees = employees.filter((employee) =>
-    employee.name.toLowerCase().includes(search.toLowerCase()) ||
-    employee.email.toLowerCase().includes(search.toLowerCase()) ||
-    employee.empId.toLowerCase().includes(search.toLowerCase())
-  );
-
   const handleCancel = () => {
     setFormData(emptyForm);
     setEditingId(null);
     setShowForm(false);
   };
+
+  const filteredEmployees = employees.filter((employee) =>
+    employee.name.toLowerCase().includes(search.toLowerCase()) ||
+    employee.email.toLowerCase().includes(search.toLowerCase()) ||
+    employee.empId.toLowerCase().includes(search.toLowerCase())
+  );
 
   return (
     <div className="hr-layout">
@@ -137,7 +132,8 @@ function Employees() {
       <div className="hr-main">
         <Navbar />
 
-        <div className="employees-content">
+        <main className="employees-content">
+
           <div className="employees-heading">
             <div>
               <h2>Employee Management</h2>
@@ -147,9 +143,13 @@ function Employees() {
             <button
               className="add-employee-btn"
               onClick={() => {
-                setFormData(emptyForm);
-                setEditingId(null);
-                setShowForm(!showForm);
+                if (showForm && editingId === null) {
+                  handleCancel();
+                } else {
+                  setFormData(emptyForm);
+                  setEditingId(null);
+                  setShowForm(true);
+                }
               }}
             >
               + Add Employee
@@ -158,10 +158,13 @@ function Employees() {
 
           {showForm && (
             <div className="employee-form-card">
-              <h3>{editingId ? "Edit Employee" : "Add New Employee"}</h3>
+              <h3>
+                {editingId !== null ? "Edit Employee" : "Add New Employee"}
+              </h3>
 
               <form onSubmit={handleSubmit}>
                 <div className="employee-form-grid">
+
                   <div className="form-group">
                     <label>Full Name</label>
                     <input
@@ -248,11 +251,12 @@ function Employees() {
                       <option value="Pending">Pending</option>
                     </select>
                   </div>
+
                 </div>
 
                 <div className="employee-form-buttons">
                   <button type="submit" className="save-btn">
-                    {editingId ? "Update Employee" : "Save Employee"}
+                    {editingId !== null ? "Update Employee" : "Save Employee"}
                   </button>
 
                   <button
@@ -268,6 +272,7 @@ function Employees() {
           )}
 
           <div className="employee-list-card">
+
             <div className="employee-list-heading">
               <div>
                 <h3>Employee Directory</h3>
@@ -284,6 +289,7 @@ function Employees() {
 
             <div className="employee-table-wrapper">
               <table className="employee-table">
+
                 <thead>
                   <tr>
                     <th>Employee ID</th>
@@ -307,6 +313,7 @@ function Employees() {
                         <td>{employee.department}</td>
                         <td>{employee.designation}</td>
                         <td>{employee.joiningDate}</td>
+
                         <td>
                           <span
                             className={
@@ -318,6 +325,7 @@ function Employees() {
                             {employee.status}
                           </span>
                         </td>
+
                         <td>
                           <div className="employee-actions">
                             <button
@@ -345,10 +353,12 @@ function Employees() {
                     </tr>
                   )}
                 </tbody>
+
               </table>
             </div>
           </div>
-        </div>
+
+        </main>
       </div>
     </div>
   );

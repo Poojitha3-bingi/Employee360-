@@ -9,7 +9,7 @@
   max-width: 100%;
   min-width: 0;
   margin: 0;
-  padding: 30px;
+  padding: 0;
 }
 
 /* Page Heading */
@@ -233,10 +233,6 @@
 }
 
 @media (max-width: 600px) {
-  .documents-content {
-    padding: 18px;
-  }
-
   .document-stats {
     grid-template-columns: 1fr;
   }

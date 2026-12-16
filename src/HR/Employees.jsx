@@ -51,6 +51,7 @@ function Employees() {
   const [editingId, setEditingId] = useState(null);
   const [showForm, setShowForm] = useState(false);
 
+  // Handle form input changes
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -58,6 +59,7 @@ function Employees() {
     });
   };
 
+  // Add or update employee
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -84,6 +86,7 @@ function Employees() {
     setShowForm(false);
   };
 
+  // Edit employee
   const handleEdit = (employee) => {
     setFormData({
       name: employee.name,
@@ -99,6 +102,7 @@ function Employees() {
     setShowForm(true);
   };
 
+  // Delete employee
   const handleDelete = (id) => {
     const confirmDelete = window.confirm(
       "Are you sure you want to delete this employee?"
@@ -111,12 +115,14 @@ function Employees() {
     }
   };
 
+  // Cancel form
   const handleCancel = () => {
     setFormData(emptyForm);
     setEditingId(null);
     setShowForm(false);
   };
 
+  // Search employees
   const filteredEmployees = employees.filter((employee) =>
     employee.name.toLowerCase().includes(search.toLowerCase()) ||
     employee.email.toLowerCase().includes(search.toLowerCase()) ||
@@ -124,7 +130,7 @@ function Employees() {
   );
 
   return (
-    <main className="employees-content">
+    <div className="employees-content">
 
       {/* PAGE HEADING */}
 
@@ -384,7 +390,7 @@ function Employees() {
 
       </div>
 
-    </main>
+    </div>
   );
 }
 

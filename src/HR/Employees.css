@@ -1,17 +1,27 @@
 
 /* =================================
-   EMPLOYEES PAGE MAIN CONTAINER
+   EMPLOYEES PAGE ALIGNMENT
 ================================= */
 
 .employees-content {
-  display: block;
-  width: 100%;
-  max-width: 100%;
+  display: block !important;
+  position: relative;
+  width: 100% !important;
+  max-width: none !important;
   min-width: 0;
-  margin: 0;
-  padding: 0;
+  margin: 0 !important;
+  padding: 0 !important;
   box-sizing: border-box;
-  background: transparent;
+  align-self: stretch;
+}
+
+/* Ensure page content fills the layout */
+
+.hr-content-inner > .employees-content {
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
 }
 
 /* =================================
@@ -19,19 +29,19 @@
 ================================= */
 
 .employees-heading {
-  width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  width: 100%;
   gap: 15px;
-  margin: 0 0 22px;
+  margin: 0 0 25px;
 }
 
 .employees-heading h2 {
   color: #17344A;
-  margin: 0 0 8px;
   font-size: 24px;
   font-weight: 700;
+  margin: 0 0 8px;
 }
 
 .employees-heading p {
@@ -62,6 +72,40 @@
 }
 
 /* =================================
+   EMPLOYEE STATISTICS
+================================= */
+
+.employee-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  margin-bottom: 28px;
+}
+
+.employee-stat-card {
+  width: 100%;
+  min-width: 0;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e6ebef;
+  border-radius: 9px;
+  box-shadow: 0 2px 8px rgba(23, 52, 74, 0.04);
+}
+
+.employee-stat-card p {
+  color: #7b8b96;
+  font-size: 14px;
+  margin: 0 0 14px;
+}
+
+.employee-stat-card h2 {
+  color: #17344A;
+  font-size: 28px;
+  margin: 0;
+}
+
+/* =================================
    FORM AND DIRECTORY CARDS
 ================================= */
 
@@ -69,14 +113,14 @@
 .employee-list-card {
   display: block;
   width: 100%;
-  max-width: 100%;
+  max-width: none;
   min-width: 0;
   box-sizing: border-box;
   background: #ffffff;
   padding: 24px;
   border: 1px solid #e6ebef;
   border-radius: 9px;
-  margin: 0 0 22px;
+  margin: 0 0 25px;
   box-shadow: 0 2px 8px rgba(23, 52, 74, 0.04);
 }
 
@@ -89,7 +133,7 @@
 }
 
 /* =================================
-   EMPLOYEE FORM GRID
+   EMPLOYEE FORM
 ================================= */
 
 .employee-form-grid {
@@ -127,7 +171,6 @@
   color: #17344A;
   font-size: 14px;
   box-sizing: border-box;
-  transition: border-color 0.2s ease;
 }
 
 .form-group input:focus,
@@ -154,7 +197,6 @@
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: 0.3s ease;
 }
 
 .save-btn {
@@ -176,7 +218,7 @@
 }
 
 /* =================================
-   EMPLOYEE DIRECTORY HEADING
+   DIRECTORY HEADING
 ================================= */
 
 .employee-list-heading {
@@ -263,7 +305,7 @@
 }
 
 /* =================================
-   EMPLOYEE STATUS
+   STATUS
 ================================= */
 
 .employee-active,
@@ -303,7 +345,6 @@
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  transition: 0.2s ease;
 }
 
 .edit-btn {
@@ -311,21 +352,13 @@
   color: #1976d2;
 }
 
-.edit-btn:hover {
-  background: #bbdefb;
-}
-
 .delete-btn {
   background: #fdeaea;
   color: #d32f2f;
 }
 
-.delete-btn:hover {
-  background: #ffcdd2;
-}
-
 /* =================================
-   EMPTY TABLE MESSAGE
+   EMPTY MESSAGE
 ================================= */
 
 .no-employees {
@@ -355,6 +388,10 @@
     flex-direction: column;
   }
 
+  .employee-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .employee-form-grid {
     grid-template-columns: 1fr;
   }
@@ -368,6 +405,10 @@
 @media (max-width: 480px) {
   .employees-heading h2 {
     font-size: 21px;
+  }
+
+  .employee-stats {
+    grid-template-columns: 1fr;
   }
 
   .add-employee-btn {

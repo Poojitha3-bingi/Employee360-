@@ -9,6 +9,7 @@ function Employees() {
       empId: "EMP001",
       name: "Rahul Sharma",
       email: "rahul@gmail.com",
+      phone: "",
       department: "IT",
       designation: "Software Developer",
       joiningDate: "2026-12-10",
@@ -19,6 +20,7 @@ function Employees() {
       empId: "EMP002",
       name: "Priya Reddy",
       email: "priya@gmail.com",
+      phone: "",
       department: "HR",
       designation: "HR Executive",
       joiningDate: "2026-12-12",
@@ -29,6 +31,7 @@ function Employees() {
       empId: "EMP003",
       name: "Arjun Kumar",
       email: "arjun@gmail.com",
+      phone: "",
       department: "Finance",
       designation: "Accountant",
       joiningDate: "2026-12-14",
@@ -51,7 +54,6 @@ function Employees() {
   const [editingId, setEditingId] = useState(null);
   const [showForm, setShowForm] = useState(false);
 
-  // Handle form input changes
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -59,7 +61,6 @@ function Employees() {
     });
   };
 
-  // Add or update employee
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -86,7 +87,6 @@ function Employees() {
     setShowForm(false);
   };
 
-  // Edit employee
   const handleEdit = (employee) => {
     setFormData({
       name: employee.name,
@@ -102,32 +102,33 @@ function Employees() {
     setShowForm(true);
   };
 
-  // Delete employee
   const handleDelete = (id) => {
-    const confirmDelete = window.confirm(
-      "Are you sure you want to delete this employee?"
-    );
-
-    if (confirmDelete) {
+    if (window.confirm("Are you sure you want to delete this employee?")) {
       setEmployees((prev) =>
         prev.filter((employee) => employee.id !== id)
       );
     }
   };
 
-  // Cancel form
   const handleCancel = () => {
     setFormData(emptyForm);
     setEditingId(null);
     setShowForm(false);
   };
 
-  // Search employees
   const filteredEmployees = employees.filter((employee) =>
     employee.name.toLowerCase().includes(search.toLowerCase()) ||
     employee.email.toLowerCase().includes(search.toLowerCase()) ||
     employee.empId.toLowerCase().includes(search.toLowerCase())
   );
+
+  const activeEmployees = employees.filter(
+    (employee) => employee.status === "Active"
+  ).length;
+
+  const pendingEmployees = employees.filter(
+    (employee) => employee.status === "Pending"
+  ).length;
 
   return (
     <div className="employees-content">
@@ -156,15 +157,34 @@ function Employees() {
         </button>
       </div>
 
-      {/* EMPLOYEE FORM */}
+      {/* EMPLOYEE STATISTICS */}
+
+      <div className="employee-stats">
+
+        <div className="employee-stat-card">
+          <p>Total Employees</p>
+          <h2>{employees.length}</h2>
+        </div>
+
+        <div className="employee-stat-card">
+          <p>Active Employees</p>
+          <h2>{activeEmployees}</h2>
+        </div>
+
+        <div className="employee-stat-card">
+          <p>Pending Employees</p>
+          <h2>{pendingEmployees}</h2>
+        </div>
+
+      </div>
+
+      {/* ADD / EDIT FORM */}
 
       {showForm && (
         <div className="employee-form-card">
 
           <h3>
-            {editingId !== null
-              ? "Edit Employee"
-              : "Add New Employee"}
+            {editingId !== null ? "Edit Employee" : "Add New Employee"}
           </h3>
 
           <form onSubmit={handleSubmit}>
@@ -261,11 +281,8 @@ function Employees() {
             </div>
 
             <div className="employee-form-buttons">
-
               <button type="submit" className="save-btn">
-                {editingId !== null
-                  ? "Update Employee"
-                  : "Save Employee"}
+                {editingId !== null ? "Update Employee" : "Save Employee"}
               </button>
 
               <button
@@ -275,7 +292,6 @@ function Employees() {
               >
                 Cancel
               </button>
-
             </div>
 
           </form>
@@ -287,9 +303,8 @@ function Employees() {
       <div className="employee-list-card">
 
         <div className="employee-list-heading">
-
           <div>
-            <h3>Employee Directory</h3>
+            <h3>All Employees</h3>
             <p>{employees.length} employees in total</p>
           </div>
 
@@ -299,10 +314,7 @@ function Employees() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
-
         </div>
-
-        {/* EMPLOYEE TABLE */}
 
         <div className="employee-table-wrapper">
 
@@ -322,13 +334,9 @@ function Employees() {
             </thead>
 
             <tbody>
-
               {filteredEmployees.length > 0 ? (
-
                 filteredEmployees.map((employee) => (
-
                   <tr key={employee.id}>
-
                     <td>{employee.empId}</td>
                     <td>{employee.name}</td>
                     <td>{employee.email}</td>
@@ -350,7 +358,6 @@ function Employees() {
 
                     <td>
                       <div className="employee-actions">
-
                         <button
                           className="edit-btn"
                           onClick={() => handleEdit(employee)}
@@ -364,28 +371,20 @@ function Employees() {
                         >
                           Delete
                         </button>
-
                       </div>
                     </td>
-
                   </tr>
-
                 ))
-
               ) : (
-
                 <tr>
                   <td colSpan="8" className="no-employees">
                     No employees found.
                   </td>
                 </tr>
-
               )}
-
             </tbody>
 
           </table>
-
         </div>
 
       </div>

@@ -7,10 +7,13 @@
   display: flex;
   width: 100%;
   min-height: 100vh;
+  margin: 0;
+  padding: 0;
 }
 
 .hr-main {
   flex: 1;
+  width: 0;
   min-width: 0;
   min-height: 100vh;
   display: flex;
@@ -25,8 +28,8 @@
 
 .employees-content {
   width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
   padding: 35px 30px;
   box-sizing: border-box;
 }
@@ -375,7 +378,7 @@
   .employee-list-card {
     padding: 16px;
   }
-
+  
   .employee-table {
     min-width: 950px;
   }

@@ -1,11 +1,8 @@
 
 import { useState } from "react";
-import Sidebar from "./Sidebar.jsx";
-import Navbar from "./Navbar.jsx";
 import "./Tasks.css";
 
 function Tasks() {
-
   const [tasks, setTasks] = useState([
     {
       id: 1,
@@ -121,241 +118,223 @@ function Tasks() {
   };
 
   return (
-    <div className="hr-layout">
+    <div className="tasks-content">
 
-      <Sidebar />
+      <div className="tasks-heading">
+        <div>
+          <h2>Task Management</h2>
+          <p>Manage onboarding tasks assigned to employees.</p>
+        </div>
 
-      <div className="hr-main">
+        <button
+          className="add-task-btn"
+          onClick={() => {
+            setFormData(emptyForm);
+            setEditingId(null);
+            setShowForm(!showForm);
+          }}
+        >
+          + Add Task
+        </button>
+      </div>
 
-        <Navbar
-          title="Onboarding Tasks"
-          subtitle="Assign and track employee onboarding activities."
-        />
+      {/* Task Statistics */}
+      <div className="task-stats">
 
-        <div className="tasks-content">
+        <div className="task-stat-card">
+          <h4>Total Tasks</h4>
+          <h2>{tasks.length}</h2>
+        </div>
 
-          <div className="tasks-heading">
-            <div>
-              <h2>Task Management</h2>
-              <p>Manage onboarding tasks assigned to employees.</p>
-            </div>
+        <div className="task-stat-card">
+          <h4>Pending</h4>
+          <h2>{pendingCount}</h2>
+        </div>
 
-            <button
-              className="add-task-btn"
-              onClick={() => {
-                setFormData(emptyForm);
-                setEditingId(null);
-                setShowForm(!showForm);
-              }}
-            >
-              + Add Task
-            </button>
-          </div>
+        <div className="task-stat-card">
+          <h4>In Progress</h4>
+          <h2>{progressCount}</h2>
+        </div>
 
-          {/* Task Statistics */}
+        <div className="task-stat-card">
+          <h4>Completed</h4>
+          <h2>{completedCount}</h2>
+        </div>
 
-          <div className="task-stats">
+      </div>
 
-            <div className="task-stat-card">
-              <h4>Total Tasks</h4>
-              <h2>{tasks.length}</h2>
-            </div>
+      {/* Add and Edit Task Form */}
+      {showForm && (
+        <div className="task-form-card">
 
-            <div className="task-stat-card">
-              <h4>Pending</h4>
-              <h2>{pendingCount}</h2>
-            </div>
+          <h3>{editingId ? "Edit Task" : "Add New Task"}</h3>
 
-            <div className="task-stat-card">
-              <h4>In Progress</h4>
-              <h2>{progressCount}</h2>
-            </div>
+          <form onSubmit={handleSubmit}>
 
-            <div className="task-stat-card">
-              <h4>Completed</h4>
-              <h2>{completedCount}</h2>
-            </div>
+            <div className="task-form-grid">
 
-          </div>
-
-          {/* Add and Edit Task Form */}
-
-          {showForm && (
-            <div className="task-form-card">
-
-              <h3>{editingId ? "Edit Task" : "Add New Task"}</h3>
-
-              <form onSubmit={handleSubmit}>
-
-                <div className="task-form-grid">
-
-                  <div className="task-form-group">
-                    <label>Task Name</label>
-                    <input
-                      type="text"
-                      name="title"
-                      value={formData.title}
-                      onChange={handleChange}
-                      placeholder="Enter task name"
-                      required
-                    />
-                  </div>
-
-                  <div className="task-form-group">
-                    <label>Assign Employee</label>
-                    <select
-                      name="employee"
-                      value={formData.employee}
-                      onChange={handleChange}
-                      required
-                    >
-                      <option value="">Select Employee</option>
-                      <option value="Rahul Sharma">Rahul Sharma</option>
-                      <option value="Priya Reddy">Priya Reddy</option>
-                      <option value="Arjun Kumar">Arjun Kumar</option>
-                      <option value="Sneha Rao">Sneha Rao</option>
-                    </select>
-                  </div>
-
-                  <div className="task-form-group">
-                    <label>Due Date</label>
-                    <input
-                      type="date"
-                      name="dueDate"
-                      value={formData.dueDate}
-                      onChange={handleChange}
-                      required
-                    />
-                  </div>
-
-                  <div className="task-form-group">
-                    <label>Status</label>
-                    <select
-                      name="status"
-                      value={formData.status}
-                      onChange={handleChange}
-                    >
-                      <option value="Pending">Pending</option>
-                      <option value="In Progress">In Progress</option>
-                      <option value="Completed">Completed</option>
-                    </select>
-                  </div>
-
-                </div>
-
-                <div className="task-form-buttons">
-
-                  <button type="submit" className="save-task-btn">
-                    {editingId ? "Update Task" : "Save Task"}
-                  </button>
-
-                  <button
-                    type="button"
-                    className="cancel-task-btn"
-                    onClick={handleCancel}
-                  >
-                    Cancel
-                  </button>
-
-                </div>
-
-              </form>
-
-            </div>
-          )}
-
-          {/* Task List */}
-
-          <div className="task-list-card">
-
-            <div className="task-list-heading">
-
-              <div>
-                <h3>All Onboarding Tasks</h3>
-                <p>Track employee task progress.</p>
+              <div className="task-form-group">
+                <label>Task Name</label>
+                <input
+                  type="text"
+                  name="title"
+                  value={formData.title}
+                  onChange={handleChange}
+                  placeholder="Enter task name"
+                  required
+                />
               </div>
 
-              <select
-                value={filter}
-                onChange={(e) => setFilter(e.target.value)}
+              <div className="task-form-group">
+                <label>Assign Employee</label>
+                <select
+                  name="employee"
+                  value={formData.employee}
+                  onChange={handleChange}
+                  required
+                >
+                  <option value="">Select Employee</option>
+                  <option value="Rahul Sharma">Rahul Sharma</option>
+                  <option value="Priya Reddy">Priya Reddy</option>
+                  <option value="Arjun Kumar">Arjun Kumar</option>
+                  <option value="Sneha Rao">Sneha Rao</option>
+                </select>
+              </div>
+
+              <div className="task-form-group">
+                <label>Due Date</label>
+                <input
+                  type="date"
+                  name="dueDate"
+                  value={formData.dueDate}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+
+              <div className="task-form-group">
+                <label>Status</label>
+                <select
+                  name="status"
+                  value={formData.status}
+                  onChange={handleChange}
+                >
+                  <option value="Pending">Pending</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </div>
+
+            </div>
+
+            <div className="task-form-buttons">
+
+              <button type="submit" className="save-task-btn">
+                {editingId ? "Update Task" : "Save Task"}
+              </button>
+
+              <button
+                type="button"
+                className="cancel-task-btn"
+                onClick={handleCancel}
               >
-                <option value="All">All Tasks</option>
-                <option value="Pending">Pending</option>
-                <option value="In Progress">In Progress</option>
-                <option value="Completed">Completed</option>
-              </select>
+                Cancel
+              </button>
 
             </div>
 
-            <div className="task-table-wrapper">
+          </form>
+        </div>
+      )}
 
-              <table className="task-table">
+      {/* Task List */}
+      <div className="task-list-card">
 
-                <thead>
-                  <tr>
-                    <th>Task Name</th>
-                    <th>Assigned Employee</th>
-                    <th>Due Date</th>
-                    <th>Status</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
+        <div className="task-list-heading">
 
-                <tbody>
-
-                  {filteredTasks.length > 0 ? (
-                    filteredTasks.map((task) => (
-
-                      <tr key={task.id}>
-
-                        <td>{task.title}</td>
-                        <td>{task.employee}</td>
-                        <td>{task.dueDate}</td>
-
-                        <td>
-                          <span className={`task-status ${task.status.toLowerCase().replace(" ", "-")}`}>
-                            {task.status}
-                          </span>
-                        </td>
-
-                        <td>
-                          <div className="task-actions">
-
-                            <button
-                              className="edit-task-btn"
-                              onClick={() => handleEdit(task)}
-                            >
-                              Edit
-                            </button>
-
-                            <button
-                              className="delete-task-btn"
-                              onClick={() => handleDelete(task.id)}
-                            >
-                              Delete
-                            </button>
-
-                          </div>
-                        </td>
-
-                      </tr>
-
-                    ))
-                  ) : (
-                    <tr>
-                      <td colSpan="5" className="no-tasks">
-                        No tasks found.
-                      </td>
-                    </tr>
-                  )}
-
-                </tbody>
-
-              </table>
-
-            </div>
-
+          <div>
+            <h3>All Onboarding Tasks</h3>
+            <p>Track employee task progress.</p>
           </div>
+
+          <select
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+          >
+            <option value="All">All Tasks</option>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+          </select>
+
+        </div>
+
+        <div className="task-table-wrapper">
+
+          <table className="task-table">
+
+            <thead>
+              <tr>
+                <th>Task Name</th>
+                <th>Assigned Employee</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              {filteredTasks.length > 0 ? (
+                filteredTasks.map((task) => (
+
+                  <tr key={task.id}>
+
+                    <td>{task.title}</td>
+                    <td>{task.employee}</td>
+                    <td>{task.dueDate}</td>
+
+                    <td>
+                      <span
+                        className={`task-status ${task.status.toLowerCase().replace(" ", "-")}`}
+                      >
+                        {task.status}
+                      </span>
+                    </td>
+
+                    <td>
+                      <div className="task-actions">
+
+                        <button
+                          className="edit-task-btn"
+                          onClick={() => handleEdit(task)}
+                        >
+                          Edit
+                        </button>
+
+                        <button
+                          className="delete-task-btn"
+                          onClick={() => handleDelete(task.id)}
+                        >
+                          Delete
+                        </button>
+
+                      </div>
+                    </td>
+
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan="5" className="no-tasks">
+                    No tasks found.
+                  </td>
+                </tr>
+              )}
+
+            </tbody>
+
+          </table>
 
         </div>
 

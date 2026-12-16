@@ -1,7 +1,5 @@
 
 import { useEffect, useState } from "react";
-import Sidebar from "./Sidebar.jsx";
-import Navbar from "./Navbar.jsx";
 import API from "../api/axios";
 import "./Onboarding.css";
 
@@ -28,7 +26,6 @@ function Onboarding() {
 
       setEmployees(employeeResponse.data.employees || []);
       setTasks(taskResponse.data.tasks || []);
-
     } catch (err) {
       setError(
         err.response?.data?.message ||
@@ -128,171 +125,152 @@ function Onboarding() {
   ).length;
 
   return (
-    <div className="hr-layout">
+    <div className="onboarding-content">
 
-      <Sidebar />
+      <div className="onboarding-heading">
+        <h2>Employee Onboarding Overview</h2>
+        <p>
+          Monitor onboarding completion across the organization.
+        </p>
+      </div>
 
-      <div className="hr-main">
+      {error && (
+        <div className="onboarding-error">
+          {error}
+        </div>
+      )}
 
-        <Navbar
-          title="Onboarding Progress"
-          subtitle="Track the onboarding journey of new employees."
-        />
+      {/* Onboarding Statistics */}
+      <div className="onboarding-stats">
 
-        <div className="onboarding-content">
+        <div className="onboarding-stat-card">
+          <h4>Total New Joiners</h4>
+          <h2>{loading ? "..." : totalEmployees}</h2>
+        </div>
 
-          <div className="onboarding-heading">
-            <h2>Employee Onboarding Overview</h2>
-            <p>
-              Monitor onboarding completion across the organization.
-            </p>
-          </div>
+        <div className="onboarding-stat-card">
+          <h4>Completed</h4>
+          <h2>{loading ? "..." : completedEmployees}</h2>
+        </div>
 
-          {error && (
-            <div className="onboarding-error">
-              {error}
-            </div>
-          )}
+        <div className="onboarding-stat-card">
+          <h4>In Progress</h4>
+          <h2>{loading ? "..." : inProgressEmployees}</h2>
+        </div>
 
-          {/* Onboarding Statistics */}
+        <div className="onboarding-stat-card">
+          <h4>Not Started</h4>
+          <h2>{loading ? "..." : notStartedEmployees}</h2>
+        </div>
 
-          <div className="onboarding-stats">
+      </div>
 
-            <div className="onboarding-stat-card">
-              <h4>Total New Joiners</h4>
-              <h2>{loading ? "..." : totalEmployees}</h2>
-            </div>
+      {/* Employee Onboarding Table */}
+      <div className="onboarding-list-card">
 
-            <div className="onboarding-stat-card">
-              <h4>Completed</h4>
-              <h2>{loading ? "..." : completedEmployees}</h2>
-            </div>
+        <div className="onboarding-list-heading">
+          <h3>Employee Onboarding Status</h3>
+          <p>Track individual employee progress.</p>
+        </div>
 
-            <div className="onboarding-stat-card">
-              <h4>In Progress</h4>
-              <h2>{loading ? "..." : inProgressEmployees}</h2>
-            </div>
+        <div className="onboarding-table-wrapper">
 
-            <div className="onboarding-stat-card">
-              <h4>Not Started</h4>
-              <h2>{loading ? "..." : notStartedEmployees}</h2>
-            </div>
+          <table className="onboarding-table">
 
-          </div>
+            <thead>
+              <tr>
+                <th>Employee Name</th>
+                <th>Department</th>
+                <th>Joining Date</th>
+                <th>Tasks Completed</th>
+                <th>Progress</th>
+                <th>Status</th>
+              </tr>
+            </thead>
 
-          {/* Employee Onboarding Table */}
+            <tbody>
 
-          <div className="onboarding-list-card">
+              {loading ? (
+                <tr>
+                  <td colSpan="6" className="no-onboarding">
+                    Loading onboarding information...
+                  </td>
+                </tr>
+              ) : onboardingEmployees.length === 0 ? (
+                <tr>
+                  <td colSpan="6" className="no-onboarding">
+                    No employees found.
+                  </td>
+                </tr>
+              ) : (
+                onboardingEmployees.map((employee) => {
 
-            <div className="onboarding-list-heading">
-              <h3>Employee Onboarding Status</h3>
-              <p>Track individual employee progress.</p>
-            </div>
+                  const progress = getProgress(
+                    employee.completedTasks,
+                    employee.totalTasks
+                  );
 
-            <div className="onboarding-table-wrapper">
+                  const status = getStatus(
+                    employee.completedTasks,
+                    employee.totalTasks
+                  );
 
-              <table className="onboarding-table">
+                  const department =
+                    employee.employeeProfile?.department ||
+                    "Not assigned";
 
-                <thead>
-                  <tr>
-                    <th>Employee Name</th>
-                    <th>Department</th>
-                    <th>Joining Date</th>
-                    <th>Tasks Completed</th>
-                    <th>Progress</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
+                  const joiningDate =
+                    employee.employeeProfile?.dateOfJoining;
 
-                <tbody>
+                  return (
+                    <tr key={employee._id}>
 
-                  {loading ? (
-                    <tr>
-                      <td colSpan="6" className="no-onboarding">
-                        Loading onboarding information...
+                      <td>{employee.name}</td>
+
+                      <td>{department}</td>
+
+                      <td>{formatDate(joiningDate)}</td>
+
+                      <td>
+                        {employee.completedTasks}/
+                        {employee.totalTasks}
                       </td>
-                    </tr>
-                  ) : onboardingEmployees.length === 0 ? (
-                    <tr>
-                      <td colSpan="6" className="no-onboarding">
-                        No employees found.
+
+                      <td>
+                        <div className="progress-container">
+
+                          <div className="progress-bar">
+                            <div
+                              className="progress-fill"
+                              style={{
+                                width: `${progress}%`
+                              }}
+                            ></div>
+                          </div>
+
+                          <span>{progress}%</span>
+
+                        </div>
                       </td>
+
+                      <td>
+                        <span
+                          className={`onboarding-status ${status
+                            .toLowerCase()
+                            .replace(" ", "-")}`}
+                        >
+                          {status}
+                        </span>
+                      </td>
+
                     </tr>
-                  ) : (
-                    onboardingEmployees.map((employee) => {
+                  );
+                })
+              )}
 
-                      const progress = getProgress(
-                        employee.completedTasks,
-                        employee.totalTasks
-                      );
+            </tbody>
 
-                      const status = getStatus(
-                        employee.completedTasks,
-                        employee.totalTasks
-                      );
-
-                      const department =
-                        employee.employeeProfile?.department ||
-                        "Not assigned";
-
-                      const joiningDate =
-                        employee.employeeProfile?.dateOfJoining;
-
-                      return (
-                        <tr key={employee._id}>
-
-                          <td>{employee.name}</td>
-
-                          <td>{department}</td>
-
-                          <td>{formatDate(joiningDate)}</td>
-
-                          <td>
-                            {employee.completedTasks}/
-                            {employee.totalTasks}
-                          </td>
-
-                          <td>
-
-                            <div className="progress-container">
-
-                              <div className="progress-bar">
-                                <div
-                                  className="progress-fill"
-                                  style={{
-                                    width: `${progress}%`
-                                  }}
-                                ></div>
-                              </div>
-
-                              <span>{progress}%</span>
-
-                            </div>
-
-                          </td>
-
-                          <td>
-                            <span
-                              className={`onboarding-status ${status
-                                .toLowerCase()
-                                .replace(" ", "-")}`}
-                            >
-                              {status}
-                            </span>
-                          </td>
-
-                        </tr>
-                      );
-                    })
-                  )}
-
-                </tbody>
-
-              </table>
-
-            </div>
-
-          </div>
+          </table>
 
         </div>
 

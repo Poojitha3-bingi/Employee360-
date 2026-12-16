@@ -1,7 +1,5 @@
 
 import { useEffect, useState } from "react";
-import Sidebar from "./Sidebar.jsx";
-import Navbar from "./Navbar.jsx";
 import API from "../api/axios";
 import "./Documents.css";
 
@@ -21,7 +19,6 @@ function Documents() {
       const response = await API.get("/employee-documents/all");
 
       setDocuments(response.data.documents || []);
-
     } catch (err) {
       setError(
         err.response?.data?.message ||
@@ -67,7 +64,6 @@ function Documents() {
             : doc
         )
       );
-
     } catch (err) {
       setError(
         err.response?.data?.message ||
@@ -112,206 +108,184 @@ function Documents() {
     });
   };
 
-  // Display Verified as Approved in the HR interface
+  // Display Verified as Approved in HR interface
   const getDisplayStatus = (status) => {
     return status === "Verified" ? "Approved" : status;
   };
 
   return (
-    <div className="hr-layout">
+    <div className="documents-content">
 
-      <Sidebar />
+      <div className="documents-heading">
+        <h2>Employee Documents</h2>
+        <p>
+          Manage employee document submissions and approvals.
+        </p>
+      </div>
 
-      <div className="hr-main">
+      {error && (
+        <p className="document-error">{error}</p>
+      )}
 
-        <Navbar
-          title="Document Management"
-          subtitle="Review and verify employee documents."
-        />
+      {/* Document Statistics */}
+      <div className="document-stats">
 
-        <div className="documents-content">
+        <div className="document-stat-card">
+          <h4>Total Documents</h4>
+          <h2>{documents.length}</h2>
+        </div>
 
-          <div className="documents-heading">
-            <h2>Employee Documents</h2>
+        <div className="document-stat-card">
+          <h4>Pending Review</h4>
+          <h2>{pendingCount}</h2>
+        </div>
+
+        <div className="document-stat-card">
+          <h4>Approved</h4>
+          <h2>{approvedCount}</h2>
+        </div>
+
+        <div className="document-stat-card">
+          <h4>Rejected</h4>
+          <h2>{rejectedCount}</h2>
+        </div>
+
+      </div>
+
+      {/* Document Table */}
+      <div className="documents-table-card">
+
+        <div className="documents-table-heading">
+
+          <div>
+            <h3>Submitted Documents</h3>
             <p>
-              Manage employee document submissions and approvals.
+              Review documents submitted by employees.
             </p>
           </div>
 
-          {error && (
-            <p className="document-error">{error}</p>
-          )}
-
-          {/* Document Statistics */}
-
-          <div className="document-stats">
-
-            <div className="document-stat-card">
-              <h4>Total Documents</h4>
-              <h2>{documents.length}</h2>
-            </div>
-
-            <div className="document-stat-card">
-              <h4>Pending Review</h4>
-              <h2>{pendingCount}</h2>
-            </div>
-
-            <div className="document-stat-card">
-              <h4>Approved</h4>
-              <h2>{approvedCount}</h2>
-            </div>
-
-            <div className="document-stat-card">
-              <h4>Rejected</h4>
-              <h2>{rejectedCount}</h2>
-            </div>
-
-          </div>
-
-          {/* Document Table */}
-
-          <div className="documents-table-card">
-
-            <div className="documents-table-heading">
-
-              <div>
-                <h3>Submitted Documents</h3>
-                <p>
-                  Review documents submitted by employees.
-                </p>
-              </div>
-
-              <select
-                value={filter}
-                onChange={(e) => setFilter(e.target.value)}
-              >
-                <option value="All">All Documents</option>
-                <option value="Pending">Pending</option>
-                <option value="Approved">Approved</option>
-                <option value="Rejected">Rejected</option>
-              </select>
-
-            </div>
-
-            {loading ? (
-              <p>Loading documents...</p>
-            ) : (
-
-              <div className="documents-table-wrapper">
-
-                <table className="documents-table">
-
-                  <thead>
-                    <tr>
-                      <th>Employee</th>
-                      <th>Document Name</th>
-                      <th>Document Type</th>
-                      <th>Submitted Date</th>
-                      <th>Status</th>
-                      <th>Actions</th>
-                    </tr>
-                  </thead>
-
-                  <tbody>
-
-                    {filteredDocuments.length > 0 ? (
-
-                      filteredDocuments.map((doc) => (
-
-                        <tr key={doc._id}>
-
-                          <td>
-                            {doc.user?.name || "Employee"}
-                          </td>
-
-                          <td>
-                            {doc.fileName || "Document"}
-                          </td>
-
-                          <td>
-                            {doc.documentType}
-                          </td>
-
-                          <td>
-                            {formatDate(doc.submittedAt)}
-                          </td>
-
-                          <td>
-                            <span
-                              className={`document-status ${
-                                getDisplayStatus(doc.status).toLowerCase()
-                              }`}
-                            >
-                              {getDisplayStatus(doc.status)}
-                            </span>
-                          </td>
-
-                          <td>
-
-                            <div className="document-actions">
-
-                              {doc.status === "Pending" && (
-                                <>
-                                  <button
-                                    className="approve-btn"
-                                    disabled={updatingId === doc._id}
-                                    onClick={() =>
-                                      updateStatus(doc._id, "Verified")
-                                    }
-                                  >
-                                    {updatingId === doc._id
-                                      ? "Updating..."
-                                      : "Approve"}
-                                  </button>
-
-                                  <button
-                                    className="reject-btn"
-                                    disabled={updatingId === doc._id}
-                                    onClick={() =>
-                                      updateStatus(doc._id, "Rejected")
-                                    }
-                                  >
-                                    Reject
-                                  </button>
-                                </>
-                              )}
-
-                              {doc.status === "Verified" && (
-                                <span>Reviewed</span>
-                              )}
-
-                              {doc.status === "Rejected" && (
-                                <span>Reviewed</span>
-                              )}
-
-                            </div>
-
-                          </td>
-
-                        </tr>
-
-                      ))
-
-                    ) : (
-
-                      <tr>
-                        <td colSpan="6" className="no-documents">
-                          No documents found.
-                        </td>
-                      </tr>
-
-                    )}
-
-                  </tbody>
-
-                </table>
-
-              </div>
-            )}
-
-          </div>
+          <select
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+          >
+            <option value="All">All Documents</option>
+            <option value="Pending">Pending</option>
+            <option value="Approved">Approved</option>
+            <option value="Rejected">Rejected</option>
+          </select>
 
         </div>
+
+        {loading ? (
+          <p>Loading documents...</p>
+        ) : (
+
+          <div className="documents-table-wrapper">
+
+            <table className="documents-table">
+
+              <thead>
+                <tr>
+                  <th>Employee</th>
+                  <th>Document Name</th>
+                  <th>Document Type</th>
+                  <th>Submitted Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                {filteredDocuments.length > 0 ? (
+
+                  filteredDocuments.map((doc) => (
+
+                    <tr key={doc._id}>
+
+                      <td>
+                        {doc.user?.name || "Employee"}
+                      </td>
+
+                      <td>
+                        {doc.fileName || "Document"}
+                      </td>
+
+                      <td>
+                        {doc.documentType}
+                      </td>
+
+                      <td>
+                        {formatDate(doc.submittedAt)}
+                      </td>
+
+                      <td>
+                        <span
+                          className={`document-status ${
+                            getDisplayStatus(doc.status).toLowerCase()
+                          }`}
+                        >
+                          {getDisplayStatus(doc.status)}
+                        </span>
+                      </td>
+
+                      <td>
+                        <div className="document-actions">
+
+                          {doc.status === "Pending" && (
+                            <>
+                              <button
+                                className="approve-btn"
+                                disabled={updatingId === doc._id}
+                                onClick={() =>
+                                  updateStatus(doc._id, "Verified")
+                                }
+                              >
+                                {updatingId === doc._id
+                                  ? "Updating..."
+                                  : "Approve"}
+                              </button>
+
+                              <button
+                                className="reject-btn"
+                                disabled={updatingId === doc._id}
+                                onClick={() =>
+                                  updateStatus(doc._id, "Rejected")
+                                }
+                              >
+                                Reject
+                              </button>
+                            </>
+                          )}
+
+                          {(doc.status === "Verified" ||
+                            doc.status === "Rejected") && (
+                            <span>Reviewed</span>
+                          )}
+
+                        </div>
+                      </td>
+
+                    </tr>
+
+                  ))
+
+                ) : (
+
+                  <tr>
+                    <td colSpan="6" className="no-documents">
+                      No documents found.
+                    </td>
+                  </tr>
+
+                )}
+
+              </tbody>
+
+            </table>
+
+          </div>
+        )}
 
       </div>
 

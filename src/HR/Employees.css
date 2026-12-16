@@ -4,14 +4,14 @@
 ================================= */
 
 .employees-content {
-  flex: 1;
+  display: block;
   width: 100%;
-  max-width: none;
+  max-width: 100%;
   min-width: 0;
   margin: 0;
-  padding: 35px 40px;
+  padding: 0;
   box-sizing: border-box;
-  background: #f4f7fa;
+  background: transparent;
 }
 
 /* HEADING */
@@ -62,7 +62,9 @@
 .employee-form-card,
 .employee-list-card {
   width: 100%;
-  max-width: none;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   background: white;
   padding: 25px;
   border: 1px solid #e6ebef;
@@ -111,6 +113,7 @@
   font-size: 13px;
   color: #34495e;
   background: white;
+  box-sizing: border-box;
 }
 
 .form-group input:focus,
@@ -186,6 +189,7 @@
   border-radius: 6px;
   outline: none;
   font-size: 13px;
+  box-sizing: border-box;
 }
 
 .employee-list-heading input:focus {
@@ -196,6 +200,7 @@
 
 .employee-table-wrapper {
   width: 100%;
+  min-width: 0;
   overflow-x: auto;
 }
 
@@ -297,10 +302,6 @@
 /* TABLET */
 
 @media (max-width: 900px) {
-  .employees-content {
-    padding: 25px 20px;
-  }
-
   .employee-form-card,
   .employee-list-card {
     padding: 20px;
@@ -310,10 +311,6 @@
 /* MOBILE */
 
 @media (max-width: 750px) {
-  .employees-content {
-    padding: 18px;
-  }
-
   .employees-heading,
   .employee-list-heading {
     flex-direction: column;
@@ -332,17 +329,9 @@
   .employee-list-card {
     padding: 16px;
   }
-
-  .employee-table {
-    min-width: 950px;
-  }
 }
 
 @media (max-width: 480px) {
-  .employees-content {
-    padding: 14px;
-  }
-
   .employees-heading h2 {
     font-size: 21px;
   }

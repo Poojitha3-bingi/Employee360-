@@ -1,7 +1,5 @@
 
 import { useState } from "react";
-import Sidebar from "./Sidebar.jsx";
-import Navbar from "./Navbar.jsx";
 import "./Employees.css";
 
 function Employees() {
@@ -53,7 +51,6 @@ function Employees() {
   const [editingId, setEditingId] = useState(null);
   const [showForm, setShowForm] = useState(false);
 
-  // Handle input changes
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -61,7 +58,6 @@ function Employees() {
     });
   };
 
-  // Add or update employee
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -88,7 +84,6 @@ function Employees() {
     setShowForm(false);
   };
 
-  // Edit employee
   const handleEdit = (employee) => {
     setFormData({
       name: employee.name,
@@ -104,7 +99,6 @@ function Employees() {
     setShowForm(true);
   };
 
-  // Delete employee
   const handleDelete = (id) => {
     const confirmDelete = window.confirm(
       "Are you sure you want to delete this employee?"
@@ -117,14 +111,12 @@ function Employees() {
     }
   };
 
-  // Cancel form
   const handleCancel = () => {
     setFormData(emptyForm);
     setEditingId(null);
     setShowForm(false);
   };
 
-  // Search employees
   const filteredEmployees = employees.filter((employee) =>
     employee.name.toLowerCase().includes(search.toLowerCase()) ||
     employee.email.toLowerCase().includes(search.toLowerCase()) ||
@@ -132,287 +124,267 @@ function Employees() {
   );
 
   return (
-    <div className="hr-layout">
+    <main className="employees-content">
 
-      <Sidebar />
+      {/* PAGE HEADING */}
 
-      <div className="hr-main">
+      <div className="employees-heading">
+        <div>
+          <h2>Employee Management</h2>
+          <p>Manage and maintain employee information.</p>
+        </div>
 
-        <Navbar />
+        <button
+          className="add-employee-btn"
+          onClick={() => {
+            if (showForm && editingId === null) {
+              handleCancel();
+            } else {
+              setFormData(emptyForm);
+              setEditingId(null);
+              setShowForm(true);
+            }
+          }}
+        >
+          + Add Employee
+        </button>
+      </div>
 
-        <main className="employees-content">
+      {/* EMPLOYEE FORM */}
 
-          {/* PAGE HEADING */}
+      {showForm && (
+        <div className="employee-form-card">
 
-          <div className="employees-heading">
-            <div>
-              <h2>Employee Management</h2>
-              <p>Manage and maintain employee information.</p>
-            </div>
+          <h3>
+            {editingId !== null
+              ? "Edit Employee"
+              : "Add New Employee"}
+          </h3>
 
-            <button
-              className="add-employee-btn"
-              onClick={() => {
-                if (showForm && editingId === null) {
-                  handleCancel();
-                } else {
-                  setFormData(emptyForm);
-                  setEditingId(null);
-                  setShowForm(true);
-                }
-              }}
-            >
-              + Add Employee
-            </button>
-          </div>
+          <form onSubmit={handleSubmit}>
 
-          {/* EMPLOYEE FORM */}
+            <div className="employee-form-grid">
 
-          {showForm && (
-            <div className="employee-form-card">
-
-              <h3>
-                {editingId !== null
-                  ? "Edit Employee"
-                  : "Add New Employee"}
-              </h3>
-
-              <form onSubmit={handleSubmit}>
-
-                <div className="employee-form-grid">
-
-                  <div className="form-group">
-                    <label>Full Name</label>
-                    <input
-                      type="text"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      placeholder="Enter employee name"
-                      required
-                    />
-                  </div>
-
-                  <div className="form-group">
-                    <label>Email Address</label>
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder="Enter email"
-                      required
-                    />
-                  </div>
-
-                  <div className="form-group">
-                    <label>Phone Number</label>
-                    <input
-                      type="tel"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      placeholder="Enter phone number"
-                    />
-                  </div>
-
-                  <div className="form-group">
-                    <label>Department</label>
-                    <select
-                      name="department"
-                      value={formData.department}
-                      onChange={handleChange}
-                      required
-                    >
-                      <option value="">Select Department</option>
-                      <option value="IT">IT</option>
-                      <option value="HR">HR</option>
-                      <option value="Finance">Finance</option>
-                      <option value="Marketing">Marketing</option>
-                      <option value="Sales">Sales</option>
-                    </select>
-                  </div>
-
-                  <div className="form-group">
-                    <label>Designation</label>
-                    <input
-                      type="text"
-                      name="designation"
-                      value={formData.designation}
-                      onChange={handleChange}
-                      placeholder="Enter designation"
-                      required
-                    />
-                  </div>
-
-                  <div className="form-group">
-                    <label>Joining Date</label>
-                    <input
-                      type="date"
-                      name="joiningDate"
-                      value={formData.joiningDate}
-                      onChange={handleChange}
-                      required
-                    />
-                  </div>
-
-                  <div className="form-group">
-                    <label>Status</label>
-                    <select
-                      name="status"
-                      value={formData.status}
-                      onChange={handleChange}
-                    >
-                      <option value="Active">Active</option>
-                      <option value="Pending">Pending</option>
-                    </select>
-                  </div>
-
-                </div>
-
-                {/* FORM BUTTONS */}
-
-                <div className="employee-form-buttons">
-
-                  <button
-                    type="submit"
-                    className="save-btn"
-                  >
-                    {editingId !== null
-                      ? "Update Employee"
-                      : "Save Employee"}
-                  </button>
-
-                  <button
-                    type="button"
-                    className="cancel-btn"
-                    onClick={handleCancel}
-                  >
-                    Cancel
-                  </button>
-
-                </div>
-
-              </form>
-            </div>
-          )}
-
-          {/* EMPLOYEE DIRECTORY */}
-
-          <div className="employee-list-card">
-
-            <div className="employee-list-heading">
-
-              <div>
-                <h3>Employee Directory</h3>
-                <p>{employees.length} employees in total</p>
+              <div className="form-group">
+                <label>Full Name</label>
+                <input
+                  type="text"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  placeholder="Enter employee name"
+                  required
+                />
               </div>
 
-              <input
-                type="text"
-                placeholder="Search by name, email or ID..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
+              <div className="form-group">
+                <label>Email Address</label>
+                <input
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="Enter email"
+                  required
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Phone Number</label>
+                <input
+                  type="tel"
+                  name="phone"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  placeholder="Enter phone number"
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Department</label>
+                <select
+                  name="department"
+                  value={formData.department}
+                  onChange={handleChange}
+                  required
+                >
+                  <option value="">Select Department</option>
+                  <option value="IT">IT</option>
+                  <option value="HR">HR</option>
+                  <option value="Finance">Finance</option>
+                  <option value="Marketing">Marketing</option>
+                  <option value="Sales">Sales</option>
+                </select>
+              </div>
+
+              <div className="form-group">
+                <label>Designation</label>
+                <input
+                  type="text"
+                  name="designation"
+                  value={formData.designation}
+                  onChange={handleChange}
+                  placeholder="Enter designation"
+                  required
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Joining Date</label>
+                <input
+                  type="date"
+                  name="joiningDate"
+                  value={formData.joiningDate}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Status</label>
+                <select
+                  name="status"
+                  value={formData.status}
+                  onChange={handleChange}
+                >
+                  <option value="Active">Active</option>
+                  <option value="Pending">Pending</option>
+                </select>
+              </div>
 
             </div>
 
-            {/* EMPLOYEE TABLE */}
+            <div className="employee-form-buttons">
 
-            <div className="employee-table-wrapper">
+              <button type="submit" className="save-btn">
+                {editingId !== null
+                  ? "Update Employee"
+                  : "Save Employee"}
+              </button>
 
-              <table className="employee-table">
-
-                <thead>
-                  <tr>
-                    <th>Employee ID</th>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Department</th>
-                    <th>Designation</th>
-                    <th>Joining Date</th>
-                    <th>Status</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-
-                <tbody>
-
-                  {filteredEmployees.length > 0 ? (
-
-                    filteredEmployees.map((employee) => (
-
-                      <tr key={employee.id}>
-
-                        <td>{employee.empId}</td>
-                        <td>{employee.name}</td>
-                        <td>{employee.email}</td>
-                        <td>{employee.department}</td>
-                        <td>{employee.designation}</td>
-                        <td>{employee.joiningDate}</td>
-
-                        <td>
-                          <span
-                            className={
-                              employee.status === "Active"
-                                ? "employee-active"
-                                : "employee-pending"
-                            }
-                          >
-                            {employee.status}
-                          </span>
-                        </td>
-
-                        <td>
-                          <div className="employee-actions">
-
-                            <button
-                              className="edit-btn"
-                              onClick={() => handleEdit(employee)}
-                            >
-                              Edit
-                            </button>
-
-                            <button
-                              className="delete-btn"
-                              onClick={() => handleDelete(employee.id)}
-                            >
-                              Delete
-                            </button>
-
-                          </div>
-                        </td>
-
-                      </tr>
-
-                    ))
-
-                  ) : (
-
-                    <tr>
-                      <td
-                        colSpan="8"
-                        className="no-employees"
-                      >
-                        No employees found.
-                      </td>
-                    </tr>
-
-                  )}
-
-                </tbody>
-
-              </table>
+              <button
+                type="button"
+                className="cancel-btn"
+                onClick={handleCancel}
+              >
+                Cancel
+              </button>
 
             </div>
 
+          </form>
+        </div>
+      )}
+
+      {/* EMPLOYEE DIRECTORY */}
+
+      <div className="employee-list-card">
+
+        <div className="employee-list-heading">
+
+          <div>
+            <h3>Employee Directory</h3>
+            <p>{employees.length} employees in total</p>
           </div>
 
-        </main>
+          <input
+            type="text"
+            placeholder="Search by name, email or ID..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+
+        </div>
+
+        {/* EMPLOYEE TABLE */}
+
+        <div className="employee-table-wrapper">
+
+          <table className="employee-table">
+
+            <thead>
+              <tr>
+                <th>Employee ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Designation</th>
+                <th>Joining Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              {filteredEmployees.length > 0 ? (
+
+                filteredEmployees.map((employee) => (
+
+                  <tr key={employee.id}>
+
+                    <td>{employee.empId}</td>
+                    <td>{employee.name}</td>
+                    <td>{employee.email}</td>
+                    <td>{employee.department}</td>
+                    <td>{employee.designation}</td>
+                    <td>{employee.joiningDate}</td>
+
+                    <td>
+                      <span
+                        className={
+                          employee.status === "Active"
+                            ? "employee-active"
+                            : "employee-pending"
+                        }
+                      >
+                        {employee.status}
+                      </span>
+                    </td>
+
+                    <td>
+                      <div className="employee-actions">
+
+                        <button
+                          className="edit-btn"
+                          onClick={() => handleEdit(employee)}
+                        >
+                          Edit
+                        </button>
+
+                        <button
+                          className="delete-btn"
+                          onClick={() => handleDelete(employee.id)}
+                        >
+                          Delete
+                        </button>
+
+                      </div>
+                    </td>
+
+                  </tr>
+
+                ))
+
+              ) : (
+
+                <tr>
+                  <td colSpan="8" className="no-employees">
+                    No employees found.
+                  </td>
+                </tr>
+
+              )}
+
+            </tbody>
+
+          </table>
+
+        </div>
 
       </div>
 
-    </div>
+    </main>
   );
 }
 
